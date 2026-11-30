@@ -6,12 +6,12 @@
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31X95ZVS17"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('dxb_me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('dxb_me');}catch(x){}var dxbMe=false;try{dxbMe=localStorage.getItem('dxb_me')==='1'}catch(x){}gtag('js',new Date());gtag('config','G-31X95ZVS17',dxbMe?{traffic_type:'internal'}:{});document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a)return;var u=a.href||'';if(u.indexOf(location.origin)===0)u=u.slice(location.origin.length);gtag('event','link_click',{link_url:u,link_text:(a.innerText||a.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim().slice(0,60),transport_type:'beacon'});});</script>
 <meta name="google-site-verification" content="WeZxQMMnqTXKqCCKSUN0Fdv7GXOnxL9dHrGkVmFoEbQ" />
-<title>DXベアーズ｜山の会・ハイキングクラブの出欠とマイカー代の精算</title>
-<meta name="description" content="DXベアーズは、山の会・ハイキングクラブの出欠のとりまとめとマイカー代の精算をひとつにしたアプリで、小さな会の運営を、担当者がいなくなっても続く形にするお手伝いをしています。福岡県内のハイキングクラブ（会員16名・平均年齢70代）で運用中です。">
+<title>DXベアーズ｜山の会の運営アプリと、相乗り・キャンプの割り勘</title>
+<meta name="description" content="DXベアーズは、集まりの手間を軽くする道具を作っています。山の会・サークルの運営アプリ「よりあい帳」、相乗りのガソリン代・高速代を割る「わりかんドライブ」（無料）、キャンプ・BBQ の交通費・食べ物・道具を割る「もちより帳」。やりたいことから選べます。">
 <link rel="canonical" href="https://dxbears1972-maker.github.io/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DXベアーズ｜山の会・ハイキングクラブの出欠とマイカー代の精算">
-<meta property="og:description" content="小さな会の運営を、担当者がいなくなっても続く形にする。山の会・ハイキングクラブ向けの予定共有とマイカー精算。">
+<meta property="og:title" content="DXベアーズ｜山の会の運営アプリと、相乗り・キャンプの割り勘">
+<meta property="og:description" content="やりたいことから選べます。会の運営は「よりあい帳」、相乗りの割り勘は「わりかんドライブ」、キャンプ・BBQ は「もちより帳」。">
 <meta property="og:url" content="https://dxbears1972-maker.github.io/">
 <meta property="og:site_name" content="DXベアーズ">
 <meta property="og:image" content="https://dxbears1972-maker.github.io/ohc-calendar/promo/ogp.png">
@@ -32,264 +32,197 @@
   "url": "https://dxbears1972-maker.github.io/",
   "email": "dxbears.office@gmail.com",
   "areaServed": "JP",
-  "description": "山の会・ハイキングクラブなど小さな会の運営を、担当者がいなくなっても続く形にするお手伝いをしています。"
+  "description": "山の会・サークルの運営アプリ「よりあい帳」、相乗りの割り勘「わりかんドライブ」、キャンプ・BBQ の割り勘「もちより帳」を作り、運用しています。"
 }
 </script>
 <style>
-  :root{
-    --bg:#ffffff;
-    --fg:#1f2328;
-    --muted:#5b6570;
-    --line:#e3e7e4;
-    --green:#2E6B34;
-    --green-soft:#E8F4E9;
-    --accent:#E8A000;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#14171a;
-      --fg:#e9edf0;
-      --muted:#a8b2bb;
-      --line:#2b3238;
-      --green:#7fbf87;
-      --green-soft:#1c2a1f;
-      --accent:#E8A000;
-    }
-  }
+  /* 2026-11-30 看板を「DXベアーズの玄関」にした（帳面 11/30 17:0x・17:1x・17:12）。ヘッダーはこのページだけのもの＝漫画_gen.py は書かない */
+  :root{--bg:#ffffff;--fg:#1f2328;--muted:#5b6570;--line:#dfe4e0;--green:#0D4C30;--g2:#2E6B34;--soft:#E8F4E9;--orange:#c86a1e;--card:#ffffff}
+  @media (prefers-color-scheme: dark){:root{--bg:#14171a;--fg:#e9edf0;--muted:#a8b2bb;--line:#2b3238;--green:#7fbf87;--g2:#7fbf87;--soft:#1c2a1f;--card:#1a1f23}}
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--fg);
-    font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,-apple-system,sans-serif;
-    line-height:1.9;
-    font-size:16.5px;
-  }
-  .wrap{max-width:720px;margin:0 auto;padding:0 20px}
-  /* 2026-10-20 看板を「労山の玄関」に絞った（★HPをわかりやすくする_見立てと未決_20261020.md）。ヘッダーは promo と同じもの */
-  .intro{padding:4px 0 22px}
-  .brand{font-size:26px;font-weight:700;letter-spacing:.06em;color:var(--green);margin:0}
-  .tag{margin:10px 0 0;color:var(--muted);font-size:15px}
-  main{padding:24px 0 10px}
-  h2{
-    font-size:17px;font-weight:700;margin:40px 0 12px;
-    padding-left:11px;border-left:4px solid var(--green);line-height:1.5;
-  }
-  h2:first-of-type{margin-top:0}
-  p{margin:0 0 16px}
-  .lead{
-    background:var(--green-soft);border-radius:10px;
-    padding:18px 20px;margin:0 0 30px;
-  }
-  .lead p{margin:0}
-  .lead strong{font-weight:700}
-  ul{margin:0 0 16px;padding-left:1.25em}
-  li{margin-bottom:8px}
-  .cta{
-    display:block;margin:26px 0 8px;padding:18px 20px;
-    border:1px solid var(--green);border-radius:10px;
-    text-decoration:none;color:inherit;background:transparent;
-  }
-  .cta:hover{background:var(--green-soft)}
-  .cta .t{display:block;font-weight:700;color:var(--green);font-size:16.5px}
-  .cta img{display:block;width:100%;height:auto;border-radius:6px;margin:0 0 12px}
-  .cta .d{display:block;color:var(--muted);font-size:14.5px;margin-top:5px;line-height:1.75}
-  /* 2026-10-06 只隈さん：携帯で青い文字が見えない → リンクはロゴの緑・下線つき（暗い画面では明るい緑） */
+  html{-webkit-text-size-adjust:100%;scroll-padding-top:80px}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","Meiryo",system-ui,sans-serif;line-height:1.85;font-size:17px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 18px}
   a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-  p a{font-weight:700}
-  .links{list-style:none;padding:0;margin:14px 0 0}
-  .links li{margin:0 0 10px}
-  .links a{display:block;font-weight:700;padding:12px 14px;border:1px solid var(--green);border-radius:10px;background:var(--green-soft);text-decoration:none;line-height:1.6}
-  .links a:hover{text-decoration:underline}
-  .note{color:var(--muted);font-size:14.5px}
-  /* 2026-10-06 労山の報告書・登山時報を見て来られた方の入口（次にすること3つ） */
-  .rousan{border:2px solid var(--green);border-radius:12px;padding:20px 20px 6px;margin:0 0 30px}
-  .rousan h2{margin:0 0 12px}
-  .rousan .links{margin:14px 0 12px}
-  .contact{
-    border-top:1px solid var(--line);margin-top:44px;padding-top:24px;
+  .ic{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  /* ヘッダー */
+  .site{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+  .site-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:6px 12px}
+  .site .logo img{height:46px;width:auto;display:block}
+  .site nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
+  .site nav a{color:#0D4C30;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #0D4C30;border-radius:999px;padding:3px 11px;line-height:1.5;white-space:nowrap}
+  .site nav a:hover{background:#eef6f1}
+  @media(max-width:620px){.site nav{margin-left:0;width:100%}.site nav a{font-size:14px;padding:2px 9px}}
+  main{padding:20px 0 10px}
+  .intro h1{font-size:clamp(23px,5.6vw,30px);line-height:1.45;margin:6px 0 6px;color:var(--green)}
+  .intro p{margin:0 0 18px;color:var(--muted)}
+  h2{font-size:clamp(21px,5vw,25px);line-height:1.45;margin:46px 0 14px;color:var(--green)}
+  h2 small{display:block;font-size:15px;color:var(--muted);font-weight:400;margin-top:2px}
+  p{margin:0 0 14px}
+  /* 何をしたいですか */
+  .pick{display:grid;gap:14px;margin:10px 0 6px}
+  @media(min-width:760px){.pick{grid-template-columns:repeat(3,1fr)}}
+  .pc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--green);border-radius:14px;padding:14px 16px 12px}
+  .pc:hover{background:var(--soft)}
+  .pc .q{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:18px;line-height:1.5}
+  .pc .q svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .pc .d{display:block;color:var(--muted);font-size:15.5px;line-height:1.7;margin:8px 0 10px}
+  .pc .go{margin-top:auto;display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;border-radius:999px;padding:8px 10px;font-size:17px}
+  @media (prefers-color-scheme: dark){.pc .go{color:#14171a}}
+  .pc .go b{font-size:19px}
+  @media(min-width:760px){.pc .go{font-size:15px}.pc .go b{font-size:17px}}
+  /* 一覧表（行＝商品。スマホは商品ごとのカードに） */
+  .tblw{border:1px solid var(--line);border-radius:12px;margin:8px 0 6px;overflow:hidden}
+  table.cmp{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65;background:var(--card)}
+  .cmp th,.cmp td{border-bottom:1px solid var(--line);padding:10px 12px;vertical-align:top;text-align:left}
+  .cmp thead th{background:var(--green);color:#fff;font-size:16px}
+  .cmp tbody th{background:var(--soft);font-size:18px;white-space:nowrap}
+  .cmp tbody th a{text-decoration:none}
+  .cmp td ul{margin:0 0 6px;padding-left:1.1em} .cmp td li{margin:0 0 3px}
+  .cmp td>a{font-weight:700}
+  @media (prefers-color-scheme: dark){.cmp thead th{color:#14171a}}
+  @media(max-width:700px){
+    .cmp thead{display:none}
+    .cmp,.cmp tbody,.cmp tr,.cmp th,.cmp td{display:block;width:100%}
+    .cmp tr{border-bottom:6px solid var(--line)}
+    .cmp tr:last-child{border-bottom:0}
+    .cmp tbody th{background:var(--green);border-bottom:0}
+    .cmp tbody th a{color:#fff}
+    @media (prefers-color-scheme: dark){.cmp tbody th a{color:#14171a}}
+    .cmp td::before{content:attr(data-l);display:block;font-weight:700;font-size:14px;color:var(--green);margin-bottom:2px}
   }
-  .mail{
-    font-size:17px;font-weight:700;word-break:break-all;
-    color:var(--green);text-decoration:none;
-  }
-  /* 2026-10-13 お問い合わせフォームへのボタン（フォームは promo のお問い合わせページだけに置く） */
-  .formbtn{display:block;text-align:center;background:#c86a1e;color:#fff;font-size:18px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 16px;max-width:420px}
-  .formbtn:hover{background:#a9561a}
-  .lineb{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--green-soft);color:var(--green);border:2px solid var(--green);font-size:18px;font-weight:700;text-decoration:none;border-radius:999px;padding:11px 22px}
-  .lineb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  /* 2026-10-06 体験版のバナー（明るい画面・暗い画面とも同じ色） */
-  .demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;margin:22px 0 26px;padding:16px 16px;background:#0D4C30;color:#fff;border-radius:12px;text-decoration:none;box-shadow:0 3px 0 #06301d}
-  .demo svg{width:42px;height:42px;flex:none;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .demo .x{flex:1 1 200px;min-width:0}
-  .demo b{display:block;font-size:clamp(19px,5.2vw,24px);line-height:1.4}
-  .demo span{display:block;font-size:15.5px;line-height:1.6;margin-top:2px}
-  .demo em{font-style:normal;width:100%;text-align:center;background:#c86a1e;color:#fff;font-weight:700;border-radius:999px;padding:10px 12px;font-size:17px}
-  .demo:hover em{background:#a9561a}
-  footer{
-    border-top:1px solid var(--line);margin-top:34px;
-    padding:20px 0 40px;color:var(--muted);font-size:13.5px;
-  }
-  .lband{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;text-decoration:none;background:#fff;color:#1f2a24;border:3px solid #0D4C30;border-radius:12px;padding:10px 12px;margin:0 0 20px}
+  .free{display:inline-block;background:var(--soft);color:var(--green);border:1px solid var(--green);border-radius:6px;padding:0 6px;font-weight:700;font-size:14px}
+  .yen{font-weight:700;color:var(--orange)}
+  .note{color:var(--muted);font-size:14.5px;line-height:1.7}
+  /* 商品ごとの段 */
+  .prod{border:2px solid var(--line);border-left:8px solid var(--green);border-radius:12px;padding:16px 18px 8px;margin:18px 0;background:var(--card)}
+  .prod h2{margin:0 0 6px}
+  .prod .hand{font-weight:700;font-size:18px;line-height:1.6;margin:0 0 10px}
+  .prod ul{margin:0 0 14px;padding-left:1.2em} .prod li{margin-bottom:6px}
+  .btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 14px;margin:0 0 10px;font-size:18px;max-width:460px}
+  .btn.main{background:var(--orange);color:#fff}
+  .btn.main:hover{background:#a9561a}
+  .btn.sub{border:2px solid var(--green);color:var(--green);background:transparent}
+  .btn.sub:hover{background:var(--soft)}
+  .links{list-style:none;padding:0!important;margin:4px 0 12px}
+  .links a{font-weight:700}
+  .honest{border:1px solid var(--line);border-radius:10px;padding:2px 14px;margin:6px 0 14px}
+  .honest summary{cursor:pointer;font-weight:700;padding:8px 0}
+  .lband{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;text-decoration:none;background:#fff;color:#1f2a24;border:3px solid #0D4C30;border-radius:12px;padding:10px 12px;margin:30px 0 20px}
   .lband svg{width:34px;height:34px;flex:none;fill:none;stroke:#0D4C30;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .lband .x{flex:1 1 220px;min-width:0}
   .lband b{display:block;color:#0D4C30;font-size:18px;line-height:1.4}
   .lband .x span{display:block;font-size:15px;line-height:1.5;color:#1f2a24}
   .lband em{font-style:normal;margin-left:auto;background:#0D4C30;color:#fff;font-weight:700;border-radius:999px;padding:6px 14px;font-size:15px;white-space:nowrap}
-  .home{display:block;text-align:center;text-decoration:none;background:#0D4C30;color:#fff;border-radius:14px;padding:18px 16px;margin:6px 0 22px;box-shadow:0 3px 0 #06301d}
-  .home .t{display:block;font-size:clamp(20px,5.4vw,24px);font-weight:700;line-height:1.45}
-  .home .d{display:block;font-size:15.5px;line-height:1.6;margin-top:4px;opacity:.95}
-  .home:hover{background:#0a3d26}
-  .yomi{font-size:16.5px}
-  .honest{border:1px solid var(--line);border-radius:10px;padding:4px 16px;margin:26px 0}
-  .honest summary{cursor:pointer;font-weight:700;padding:10px 0;font-size:17px}
-  .honest[open]{padding-bottom:6px}
-  @media (max-width:520px){
-    body{font-size:16px;line-height:1.85}
-    .brand{font-size:23px}
-  }
-/* ヘッダー（漫画_gen.py が書く） */
-:root{--orange:#c86a1e}
-.ic{width:1.15em;height:1.15em;vertical-align:-.2em;fill:none;stroke:currentColor;stroke-width:2;
-  stroke-linecap:round;stroke-linejoin:round;flex:none}
-.site{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.2)}
-.site-in{max-width:820px;margin:0 auto;padding:6px 4px 7px}
-/* ロゴを大きく（決定P12：只隈さん「これが目立たない」） */
-.site .brand{display:flex;align-items:center;gap:10px;padding:0 6px 6px;text-decoration:none}
-.site .brand img{height:52px;width:auto;display:block}
-.site .brand .tag{display:flex;flex-direction:column;color:#0D4C30;line-height:1.3;border-left:3px solid #0D4C30;padding-left:10px}
-.site .brand .tag b{font-size:clamp(20px,5.6vw,24px);letter-spacing:.04em}
-.site .brand .tag small{font-size:clamp(13px,3.6vw,15px);font-weight:700}
-.site .brand .tag small span{display:inline-block}
-/* ★2026-11-17 ロゴを押すとトップへ、が分かる印（只隈さん「熊のアイコンなんだろうけど、これ押したらトップだよってわかるようにしてほしい」） */
-.site .brand .home{margin-left:auto;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#0D4C30;border:2px solid #0D4C30;border-radius:10px;padding:4px 7px 3px;font-size:13px;font-weight:700;line-height:1.1;background:#fff}
-.site .brand .home .ic{width:22px;height:22px}
-.site .brand:hover .home{background:#eef6f1}
-@media(max-width:1079px){.site .brand{gap:8px}.site .brand .tag{flex:0 1 auto;min-width:0;padding-left:8px}.site .brand .tag b{font-size:clamp(17px,5vw,22px);white-space:nowrap}.site .brand .tag small{font-size:clamp(11px,3.2vw,13px)}.site .brand .home{padding:3px 4px 2px;font-size:11px;border-radius:8px}.site .brand .home .ic{width:20px;height:20px}}
-@media(max-width:400px){.site .brand img{height:44px}}
-/* ===== メニュー5つ＋押すと開くサブメニュー（2026-10-20 只隈さん決定・★HPをわかりやすくする_見立てと未決_20261020.md） ===== */
-.gnav{position:relative}
-.gnav>ul{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0;padding:0}
-.gnav .mb{width:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:4px;cursor:pointer;font:inherit;
-  background:#0D4C30;color:#fff;border:0;border-radius:8px;border-bottom:4px solid #0D4C30;
-  padding:7px 2px 5px;font-weight:700;font-size:clamp(14px,4.1vw,17px);line-height:1.25;white-space:nowrap}
-.gnav .mb .ic{width:22px;height:22px}
-.gnav .mb .v{font-size:10px;line-height:1;opacity:.85}
-.gnav .mb.cur{background:var(--orange);border-bottom-color:#6b3207}
-.gnav .mb[aria-expanded="true"]{background:#fff;color:#0D4C30;border:2px solid #0D4C30;border-bottom-width:5px}
-.gnav .mb[aria-expanded="true"] .v{transform:rotate(180deg)}
-.gnav .l{display:none}
-.gnav .sub{display:none;list-style:none;margin:0;padding:8px;background:#fff;border:3px solid #0D4C30;border-radius:12px;
-  box-shadow:0 8px 20px rgba(0,0,0,.25)}
-.gnav .sub.open{display:block;position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:60}
-.gnav .sub a{display:flex;align-items:center;gap:10px;padding:12px 12px;font-size:19px;font-weight:700;color:#0D4C30;
-  text-decoration:none;border-bottom:1px solid #dfe9e3;line-height:1.4}
-.gnav .sub li:last-child a{border-bottom:0}
-.gnav .sub a::after{content:"›";margin-left:auto;font-size:26px;line-height:1}
-.gnav .sub a small{display:block;font-size:15px;font-weight:400;color:#555}
-.gnav .sub a[aria-current="page"]{background:#fff3e6}
-.gnav .sub .sh{font-size:15px;color:#555;padding:2px 12px 6px;font-weight:700}
-@media(min-width:1080px){
-  .site-in{max-width:1240px;display:flex;align-items:center;gap:16px;padding:8px 20px}
-  .site .brand{padding:0;flex:none}.site .brand img{height:58px}
-  .site .brand .home{margin-left:8px;flex-direction:row;gap:4px;font-size:15px;padding:6px 10px}
-  .site .brand .tag{display:none}
-  .gnav{flex:1}.gnav>ul{grid-template-columns:repeat(6,auto);justify-content:end;gap:5px}
-  .gnav>ul>li{position:relative}
-  .gnav .mb{gap:5px;padding:8px 9px 5px;font-size:17px}
-  .gnav .mb .ic{width:24px;height:24px}
-  .gnav .l{display:inline}.gnav .s{display:none}
-  .gnav .sub.open{left:auto;right:0;width:360px}
-}
-@media(min-width:1360px){.site .brand .tag{display:flex}}
-@media(max-width:359px){.gnav .mb .ic{display:none}.gnav .mb{font-size:14px}}
-@media(min-width:1080px) and (max-width:1279px){.gnav .mb{font-size:15px;padding:7px 6px 4px;gap:3px}.gnav .mb .ic{width:19px;height:19px}.gnav>ul{gap:4px}.site-in{gap:10px}.site .brand img{height:50px}}
-html{scroll-padding-top:150px}
-.site,.site *{box-sizing:border-box}
-/* /ヘッダー */
+  .lineb{display:inline-flex;align-items:center;gap:10px;background:var(--soft);color:var(--green);border:2px solid var(--green);font-size:17px;font-weight:700;text-decoration:none;border-radius:999px;padding:9px 20px}
+  .contact{border-top:1px solid var(--line);margin-top:40px;padding-top:6px}
+  .formbtn{display:block;text-align:center;background:var(--orange);color:#fff;font-size:18px;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 16px;max-width:420px}
+  .formbtn:hover{background:#a9561a}
+  footer{border-top:1px solid var(--line);margin-top:34px;padding:20px 0 40px;color:var(--muted);font-size:13.5px}
 </style>
 </head>
 <body>
 
-<!-- ヘッダー（漫画_gen.py が書く） -->
 <header class="site"><div class="site-in">
-  <a class="brand" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/"><img src="https://dxbears1972-maker.github.io/ohc-calendar/promo/dxbears-logo.svg" width="184" height="52" alt="DXベアーズ"><span class="tag"><b>よりあい帳</b><small><span>幹事さんの、</span><span>いちばんの味方。</span></small></span><span class="home"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>トップ</span></span></a>
-  <nav class="gnav" aria-label="ページの案内"><ul>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm0"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="9" r="6"/><path d="m8.5 13.8-1.6 7.7 5.1-3 5.1 3-1.6-7.7"/></svg><span class="l">実績</span><span class="s">実績</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm0"><li class="sh">実績</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/jisseki/"><span>労山の成功事例（事例13）<small>平均71歳・16名全員がスマホで</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/jirei13.pdf"><span>報告書を読む（4ページ・PDF）</span></a></li></ul></li>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.5v7l6-3.5z"/></svg><span class="l">見てみる</span><span class="s">見てみる</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm1"><li class="sh">見てみる</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/douga/"><span>30秒の動画<small>会員さん編・幹事さん編・精算編</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/manga/"><span>マンガ・1分で読めます<small>ある幹事さんのお話</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/mihon/"><span>体験版を触ってみる<small>登録なし。押してもどこにも届きません</small></span></a></li></ul></li>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm2"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg><span class="l">できること・料金</span><span class="s">できる・料金</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm2"><li class="sh">できること・料金</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/dekiru/"><span>できること<small>精算・会の運営・予定と出欠</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/dekiru/#line"><span>LINEとの違い<small>LINEで足りるのでは？</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/norikae/"><span>ほかのやり方からの乗り換え</span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/ryokin/"><span>料金と導入の流れ<small>まずは3ヶ月、無料でお試し</small></span></a></li></ul></li>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm3"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M21.5 20a6.5 6.5 0 0 0-3.8-5.9"/></svg><span class="l">ご紹介</span><span class="s">ご紹介</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm3"><li class="sh">ご紹介</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/shoukai/"><span>ほかの会に見せる・送る<small>QRコード・LINE・動画</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/shoukai/#campaign"><span>ご紹介キャンペーン<small>お二人に5,000円のオプションを1つずつ</small></span></a></li></ul></li>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 5h6a4 4 0 0 1 4 4v11a3 3 0 0 0-3-3H2z"/><path d="M22 5h-6a4 4 0 0 0-4 4v11a3 3 0 0 1 3-3h7z"/></svg><span class="l">読みもの</span><span class="s">読みもの</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm4"><li class="sh">読みもの・無料の道具</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/yomimono/"><span>読みもの一覧<small>幹事さん向けの読みもの</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/seisan/"><span>マイカー相乗りの精算（無料）<small>ガソリン代・高速代の割り勘。登録不要</small></span></a></li></ul></li>
-    <li><button type="button" class="mb" aria-expanded="false" aria-controls="sm5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 7 9-7"/></svg><span class="l">お問い合わせ</span><span class="s">問い合わせ</span><span class="v" aria-hidden="true">▼</span></button><ul class="sub" id="sm5"><li class="sh">お問い合わせ</li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/toiawase/"><span>お問い合わせ<small>フォームまたはメールで</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/moushikomi/"><span>お申し込み<small>3ヶ月、無料でお試し</small></span></a></li><li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/faq/"><span>よくあるご質問<small>21のご質問にお答えします</small></span></a></li></ul></li>
-  </ul></nav>
+  <a class="logo" href="https://dxbears1972-maker.github.io/"><img src="https://dxbears1972-maker.github.io/ohc-calendar/promo/dxbears-logo.svg" width="163" height="46" alt="DXベアーズ（トップへ）"></a>
+  <nav aria-label="ページの案内">
+    <a href="#yoriai">よりあい帳</a><a href="#warikan">わりかんドライブ</a><a href="#mochiyori">もちより帳</a><a href="#hikaku">料金の一覧</a><a href="#contact">お問い合わせ</a>
+  </nav>
 </div></header>
-<script>(function(){var bs=document.querySelectorAll(".gnav .mb");function shut(x){bs.forEach(function(b){if(b!==x){b.setAttribute("aria-expanded","false");document.getElementById(b.getAttribute("aria-controls")).classList.remove("open")}})}bs.forEach(function(b){b.addEventListener("click",function(e){e.stopPropagation();var o=b.getAttribute("aria-expanded")==="true";shut(b);b.setAttribute("aria-expanded",o?"false":"true");document.getElementById(b.getAttribute("aria-controls")).classList.toggle("open",!o)})});document.addEventListener("click",function(e){if(!e.target.closest(".gnav"))shut(null)});document.addEventListener("keydown",function(e){if(e.key==="Escape")shut(null)});})();</script>
-<script>(function(){var GL="、。，．・：；？！」』）］｝〕〉》】…‥％,.:;?!)]}%",NS=GL+"ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々ゝゞヽヾ",OP="「『（［｛〔〈《【([{",AJ=/[0-9A-Za-z０-９Ａ-Ｚａ-ｚ,.\-+\/:@#&_~]/,DG=/[0-9０-９]/,SK={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,SELECT:1,OPTION:1,PRE:1,CODE:1,svg:1,IMG:1,INPUT:1,IFRAME:1,VIDEO:1},NO={A:1,BUTTON:1,LABEL:1,SUMMARY:1},SP=[],tm,lw=window.innerWidth;function ds(n){return getComputedStyle(n).display}function un(s){var p=s.parentNode;if(!p)return;while(s.firstChild)p.insertBefore(s.firstChild,s);p.removeChild(s);p.normalize()}function jn(q){var x=q[0],y=q[1];while(y.firstChild)x.appendChild(y.firstChild);if(y.parentNode)y.parentNode.removeChild(y);x.normalize()}function runs(E){var o=[],c=[];(function w(p){for(var n=p.firstChild;n;n=n.nextSibling){if(n.nodeType===3){c.push(n);continue}if(n.nodeType!==1||SK[n.tagName])continue;if(n.tagName==="BR"){o.push(c);c=[];continue}var d=ds(n);if(d==="none")continue;if(d==="inline"||d==="contents"){w(n);continue}if(d.indexOf("inline")!==0){o.push(c);c=[]}}})(E);o.push(c);return o}function lines(ns){var L=[],r=document.createRange();for(var i=0;i<ns.length;i++){r.selectNodeContents(ns[i]);var q=r.getClientRects();for(var j=0;j<q.length;j++){var a=q[j];if(a.width<1)continue;var m=(a.top+a.bottom)/2,z=L[L.length-1];if(!z||m>z.b)L.push({t:a.top,b:a.bottom,l:a.left,r:a.right});else{z.l=Math.min(z.l,a.left);z.r=Math.max(z.r,a.right);z.t=Math.min(z.t,a.top);z.b=Math.max(z.b,a.bottom)}}}return L}function chs(ns){var c=[];for(var i=0;i<ns.length;i++){var t=ns[i].data;for(var k=0;k<t.length;k++)c.push([ns[i],k,t.charAt(k)])}return c}function lastN(ns,L){var z=L[L.length-1],c=chs(ns),r=document.createRange(),n=0;for(var i=c.length-1;i>=0&&n<4;i--){if(/\s/.test(c[i][2]))continue;r.setStart(c[i][0],c[i][1]);r.setEnd(c[i][0],c[i][1]+1);var q=r.getClientRects();if(!q.length)continue;var a=q[q.length-1];if((a.top+a.bottom)/2<z.t)break;n++}return n}function bad(ns){var L=lines(ns);return L.length>1&&lastN(ns,L)<4?L.length:0}function wrap(ns){var c=chs(ns),e=c.length,g,k,m;while(e>0&&/\s/.test(c[e-1][2]))e--;g=e;k=0;while(g>0&&k<4){g--;if(!/\s/.test(c[g][2]))k++}for(m=1;m&&g>0;){m=0;var p=c[g-1][2],q=c[g][2];if(AJ.test(p)&&AJ.test(q)||DG.test(p)&&!/\s/.test(q)||NS.indexOf(q)>=0||OP.indexOf(p)>=0||/\s/.test(q)){g--;m=1}}if(g<=0)return null;var h=e;while(h>g+1&&GL.indexOf(c[h-1][2])>=0)h--;var S=c[g][0],o=c[g][1],T=c[h-1][0],r=document.createRange();r.setStart(S,o);r.setEnd(T,c[h-1][1]+1);var C=r.commonAncestorContainer,P=C.nodeType===3?C.parentNode:C,sp=null;if(/flex|grid/.test(ds(P)))return null;if(C.nodeType!==3){var x=S,y=T;while(x.parentNode!==C)x=x.parentNode;while(y.parentNode!==C)y=y.parentNode;for(var n=x;n;n=n.nextSibling){if(n.nodeType===1){if(ds(n)!=="inline")return null;var u=n.getElementsByTagName("*");for(k=0;k<u.length;k++)if(u[k].tagName==="BR"||ds(u[k])!=="inline")return null}if(n===y)break}if(x!==S){if(S.parentNode!==x||NO[x.tagName])return null;if(o>0||S!==x.firstChild){var S2=o>0?S.splitText(o):S,x2=x.cloneNode(false);x2.removeAttribute("id");while(S2){var nx=S2.nextSibling;x2.appendChild(S2);S2=nx}x.parentNode.insertBefore(x2,x.nextSibling);sp=[x,x2];x=x2}r.setStartBefore(x)}if(y!==T)r.setEndAfter(y)}if(r.toString().replace(/\s/g,"").length>12){if(sp)jn(sp);return null}var s=document.createElement("kp-nw");s.style.whiteSpace="nowrap";try{r.surroundContents(s)}catch(z){if(sp)jn(sp);return null}if(sp)SP.push(sp);return [s,sp]}function run(){var a=document.querySelectorAll("kp-nw"),i,k;for(i=a.length-1;i>=0;i--)un(a[i]);for(i=SP.length-1;i>=0;i--)jn(SP[i]);SP=[];var A=document.body.getElementsByTagName("*"),J=[];for(i=0;i<A.length;i++){var E=A[i];if(SK[E.tagName])continue;var d=ds(E);if(d==="inline"||d==="none"||d==="contents")continue;var t=false;for(var n=E.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&/\S/.test(n.data)){t=true;break}if(n.nodeType===1&&!SK[n.tagName]&&/\S/.test(n.textContent)&&ds(n)==="inline"){t=true;break}}if(!t)continue;var R=runs(E);for(k=0;k<R.length;k++){if(!R[k].length)continue;var b0=bad(R[k]);if(b0)J.push([E,k,b0,R[k]])}}for(i=J.length-1;i>=0;i--)J[i].push(wrap(J[i][3]));for(i=0;i<J.length;i++){var j=J[i],w=j[4];if(!w)continue;var ns=runs(j[0])[j[1]],ok=!!ns;if(ok){var L2=lines(ns),bb=j[0].getBoundingClientRect();ok=L2.length===j[2]&&lastN(ns,L2)>=4;for(k=0;k<L2.length;k++)if(L2[k].r>bb.right+1||L2[k].l<bb.left-1)ok=false}if(!ok){un(w[0]);if(w[1]){jn(w[1]);SP.splice(SP.indexOf(w[1]),1)}}}}function go(){clearTimeout(tm);tm=setTimeout(run,60)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",go);window.addEventListener("resize",function(){if(window.innerWidth!==lw){lw=window.innerWidth;go()}});document.addEventListener("toggle",go,true);document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest(".mb"))go()},true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);})();</script>
-<!-- /ヘッダー -->
 
 <main class="wrap">
 
   <div class="intro">
-    <h1 class="brand">DXベアーズ</h1>
-    <p class="tag">小さな会の運営を、担当者がいなくなっても続く形にする。山の会の運営アプリ「よりあい帳」を作り、運用しています。</p>
+    <h1>集まりの「とりまとめ」と「割り勘」を、軽くします。</h1>
+    <p>DXベアーズは、山の会・サークル・仲間の集まりのための道具を作り、運用しています（福岡県・個人で運営）。</p>
   </div>
 
-  <!-- ★2026-11-30 LINE の友だち追加（読まれる所へ・特典つき） -->
-  <a class="lband" href="https://lin.ee/nzlpahg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg><span class="x"><b>LINEで友だち追加すると、特典があります</b><span>あなたの会の名前で動く見本をお届け／道の地図も出るわりかんドライブ／幹事さん向けのマガジンをひと足先に。お名前を名乗らずに、ひとことだけでも聞けます。</span></span><em>友だち追加 ›</em></a>
+  <h2 id="pick">何をしたいですか？<small>いちばん近いものを選んでください</small></h2>
+  <div class="pick">
+    <a class="pc" href="#yoriai"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg><span>会の予定・出欠・車の手配・精算を、会のみんなでまとめたい</span></span><span class="d">山の会・ハイキングクラブなど、毎月の例会がある会に。会のみなさんが、スマホに慣れていなくても。導入はこちらでお手伝いします。</span><span class="go"><b>よりあい帳</b> を見る ›</span></a>
+    <a class="pc" href="#warikan"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5h14M6.5 16.5l1.6-5.2a2 2 0 0 1 1.9-1.4h4a2 2 0 0 1 1.9 1.4l1.6 5.2"/><rect x="3.5" y="16.5" width="17" height="3" rx="1"/><circle cx="7.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="20.5" r="1.3"/></svg><span>相乗りのガソリン代・高速代を、1人いくらに割りたい</span></span><span class="d">ドライブ・送り迎え・山行の相乗りに。出発地・行き先・人数を入れるだけ。登録なし・無料です。</span><span class="go"><b>わりかんドライブ</b> を見る ›</span></a>
+    <a class="pc" href="#mochiyori"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9.5 20l2.5-5 2.5 5"/></svg><span>キャンプ・BBQ の交通費・食べ物・道具代を、まとめて割りたい</span></span><span class="d">登録なし。LINE のリンクひとつで、仲間だけで始められます。お酒は飲む人だけで割れます。</span><span class="go"><b>もちより帳</b> を見る ›</span></a>
+  </div>
 
-  <section class="rousan" id="rousan">
-    <h2>労山の報告書（事例13）をご覧になった方へ</h2>
-    <p>この取り組みは、日本勤労者山岳連盟（労山）組織部の「会員拡大・定着に関するアンケート調査報告書 2026」に、全国の成功事例の<strong>事例13（大牟田ハイキングクラブ・福岡県）</strong>として掲載されました。報告書に「システムの開発・運用支援」として載っているのが、DXベアーズです。</p>
-    <ul class="links">
-      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/jirei13.pdf">事例13を読む（報告書の4ページ・PDF）</a></li>
-      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/ryokin/">料金と導入の流れ（まずは3ヶ月、無料でお試し）</a></li>
-      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/mihon/">体験版を触ってみる（登録なし・押してもどこにも届きません）</a></li>
-      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/toiawase/#contact">お問い合わせフォームを開く</a></li>
+  <h2 id="hikaku">無料でできること・有料のもの<small>3つを並べました（税込）</small></h2>
+  <div class="tblw"><table class="cmp">
+    <thead><tr><th>　</th><th>向いている集まり・始め方</th><th>無料でできること</th><th>有料のもの</th></tr></thead>
+    <tbody>
+      <tr><th><a href="#yoriai">よりあい帳</a></th>
+        <td data-l="向いている集まり・始め方">山の会・ハイキングクラブなど、続いていく会。お申し込み → 3ヶ月の無料お試し。導入はこちらでお手伝いします</td>
+        <td data-l="無料でできること"><ul><li><span class="free">無料</span> 3ヶ月のお試し（全部の機能）</li><li><span class="free">無料</span> 体験版（登録なし）</li><li><span class="free">無料</span> 相乗りの精算</li></ul></td>
+        <td data-l="有料のもの"><ul><li>年額：おひとり <span class="yen">年600円</span>（お支払いは年1回）。17〜20名は <span class="yen">年10,000円</span>、21名からは1名ごとに500円を足します</li><li>導入初期設定費：10名までの会は <span class="yen">0円</span>（2027年3月末までのお申し込み）／11名からは <span class="yen">30,000円</span>（最初の一度だけ・初年度1年分の年額を含みます）</li><li>有料オプション：各 <span class="yen">5,000円</span></li></ul><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/ryokin/">料金と導入の流れ ›</a></td></tr>
+      <tr><th><a href="#warikan">わりかんドライブ</a></th>
+        <td data-l="向いている集まり・始め方">相乗りがある集まりなら、なんでも。ページを開くだけ（登録なし）</td>
+        <td data-l="無料でできること"><ul><li><span class="free">無料</span> すべて：ガソリン代・高速代（概算）・途中で乗る人・車ごとの割り方・LINE に貼る文</li></ul></td>
+        <td data-l="有料のもの">ありません</td></tr>
+      <tr><th><a href="#mochiyori">もちより帳</a></th>
+        <td data-l="向いている集まり・始め方">キャンプ・BBQ・日帰りの仲間の集まり。ページを開くだけ（登録なし）。LINE にリンクを貼れば仲間も使えます</td>
+        <td data-l="無料でできること"><ul><li><span class="free">無料</span> <b>2027年3月末まで、すべての機能</b>：交通費・食べ物・飲み物（お酒は飲む人だけ）・道具・場所代の割り勘、LINE に貼る文、仲間のページ（日程の〇△×と名簿・1年分の集まり）、レシートの写真の読み取り、1年分の記録の PDF</li></ul></td>
+        <td data-l="有料のもの">2027年3月末までは、ありません。そのあと有料にする機能と値段は、前もってこのページでお知らせします</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">よりあい帳は、お試しだけで終わりにされた場合、費用はかかりません。お試しが自動で有料に切り替わることもありません。</p>
+
+  <section class="prod" id="yoriai">
+    <h2>よりあい帳<small>山の会・ハイキングクラブの運営アプリ</small></h2>
+    <p class="hand">会のみなさんが、スマホに慣れていなくても。導入はこちらでお手伝いします。</p>
+    <ul>
+      <li>予定の共有・出欠のとりまとめ・車の手配・マイカー代の精算を、ひとつのアプリで</li>
+      <li>福岡県内のハイキングクラブ（会員16名・平均年齢70代）で運用中。約2週間半で、全員がご自分の端末で登録を終えました</li>
+      <li>日本勤労者山岳連盟（労山）の報告書に、全国の成功事例（事例13）として載りました</li>
     </ul>
-    <p class="note">遠方の会でも、導入とご説明はメールとオンラインで行います。お試しだけで終わりにされた場合、費用はかかりません。</p>
+    <a class="btn main" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/">よりあい帳のページを見る ›</a>
+    <a class="btn sub" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/mihon/">体験版を触ってみる（登録なし）</a>
+    <ul class="links">
+      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/jisseki/">労山の報告書（事例13）をご覧になった方へ</a></li>
+      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/ryokin/">料金と導入の流れ（まずは3ヶ月、無料でお試し）</a></li>
+      <li><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/yomimono/">幹事さん向けの読みもの</a></li>
+    </ul>
+    <details class="honest">
+      <summary>正直に申し上げておきたいこと</summary>
+      <p>この手のものは、作るより<strong>続けるほうがずっと大変</strong>です。高速道路の料金や ETC の割引は改定され、会員の入退会のたびに名簿の更新が要り、機種を変えられた方が出ると「押しても動かない」が起きます。当方がお引き受けしているのは、この「続ける」ほうの部分です。</p>
+    </details>
   </section>
 
-  <a class="demo" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/mihon/">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18h2"/></svg>
-    <span class="x"><b>登録なしで、いますぐ触れます</b><span>体験版で、出欠・車・精算をお試しください。作りものの会なので、押してもどこにも届きません。</span></span>
-    <em>体験版を開く ›</em>
-  </a>
-
-  <div class="lead">
-    <p>福岡県内のハイキングクラブで、山行の予定の共有・出欠のとりまとめ・マイカーの相乗り精算をひとつにしたアプリを作り、いまも運用しています。<strong>会員16名、平均年齢は70代。約2週間半で、16名全員がご自分の端末で登録を終えました。</strong>途中で断念した方はいらっしゃいません。</p>
-  </div>
-
-  <a class="home" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/">
-    <span class="t">ホームページで、くわしく見る ›</span>
-    <span class="d">マンガ・できること・料金・よくあるご質問・お問い合わせ</span>
-  </a>
-
-  <p class="yomi">幹事さん向けの<a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/yomimono/">読みもの</a>と、<a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/seisan/">マイカー相乗りの精算（無料・登録不要）</a>もあります。</p>
-
-  <details class="honest">
-    <summary>正直に申し上げておきたいこと</summary>
-    <p>この手のものは、作るより<strong>続けるほうがずっと大変</strong>です。</p>
+  <section class="prod" id="warikan">
+    <h2>わりかんドライブ<small>相乗りのガソリン代・高速代の割り勘</small></h2>
+    <p class="hand">出発地・行き先・人数を入れるだけ。登録なし・無料です。</p>
     <ul>
-      <li>高速道路のインターチェンジ別の料金表は73区間あり、ETCの割引はときどき改定されます</li>
-      <li>会員の入退会のたびに名簿の更新が要ります</li>
-      <li>機種を変えられた方が出ると、必ず「押しても動かない」が起きます（そのための手順書を、あらかじめお渡ししています）</li>
+      <li>ガソリン代と高速代（乗る日と ETC・現金に合わせた概算）から、1人あたりの金額を出します</li>
+      <li>「かんたん・ふつう・くわしく」の3つから選べます。途中で乗る人・車が2台以上・子供は半額にも</li>
+      <li>結果は LINE に貼る文にして、そのまま送れます</li>
     </ul>
-    <p>一度作れば終わり、というものではありません。会の中の詳しい方がお作りになる場合も、<strong>担当の方をお一人に頼る形にしないこと</strong>が肝心かと存じます。当方がお引き受けしているのは、この「続ける」ほうの部分です。<strong>クラブ様にしていただくのは、予定のご登録と名簿の更新だけです。</strong></p>
-  </details>
+    <a class="btn main" href="https://dxbears1972-maker.github.io/club-calendar/warikan/">わりかんドライブを開く ›</a>
+    <ul class="links">
+      <li><a href="https://dxbears1972-maker.github.io/club-calendar/warikan/ikisaki/">九州の山・高原へ（行き先から選んで計算）</a></li>
+    </ul>
+  </section>
 
-  <h2>ほかの会の幹事さんにも</h2>
+  <section class="prod" id="mochiyori">
+    <h2>もちより帳<small>キャンプ・BBQ の交通費・食べ物・道具の割り勘</small></h2>
+    <p class="hand">登録なし。LINE のリンクひとつで、仲間だけで始められます。</p>
+    <p><span class="free">2027年3月末まで、すべての機能が無料</span></p>
+    <ul>
+      <li>交通費に加えて、食べ物・飲み物・道具・場所代（キャンプ場の使用料など）も、1人いくらに</li>
+      <li>お酒は飲む人だけで割ります。テントや調理器具を持ってきた人には、決まったポイントで分け前が戻ります</li>
+      <li>レシートの写真から金額を読み取れます</li>
+      <li>仲間のページで、候補日の〇△×と名簿（子供・お酒・最寄り駅）を集められます</li>
+    </ul>
+    <a class="btn main" href="https://dxbears1972-maker.github.io/club-calendar/mochiyori/">もちより帳を開く ›</a>
+  </section>
 
-  <p>このページを LINE でそのまま送れます。</p>
+  <a class="lband" href="https://lin.ee/nzlpahg"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg><span class="x"><b>LINEで友だち追加すると、特典があります</b><span>あなたの会の名前で動く見本をお届け／道の地図も出るわりかんドライブ／幹事さん向けのマガジンをひと足先に。お名前を名乗らずに、ひとことだけでも聞けます。</span></span><em>友だち追加 ›</em></a>
 
-  <p><a class="lineb" href="https://line.me/R/share?text=%E5%B1%B1%E3%81%AE%E4%BC%9A%E3%83%BB%E3%83%8F%E3%82%A4%E3%82%AD%E3%83%B3%E3%82%B0%E3%82%AF%E3%83%A9%E3%83%96%E3%81%AE%E5%87%BA%E6%AC%A0%E3%81%AE%E3%81%A8%E3%82%8A%E3%81%BE%E3%81%A8%E3%82%81%E3%81%A8%E3%83%9E%E3%82%A4%E3%82%AB%E3%83%BC%E4%BB%A3%E3%81%AE%E7%B2%BE%E7%AE%97%E3%82%92%E3%80%81%E3%81%B2%E3%81%A8%E3%81%A4%E3%81%AB%E3%81%A7%E3%81%8D%E3%82%8B%E3%82%A2%E3%83%97%E3%83%AA%E3%81%A7%E3%81%99%E3%80%82%E5%B9%B3%E5%9D%8771%E6%AD%B3%E3%81%AE%E4%BC%9A%E3%81%A7%E3%80%81%E5%85%A8%E5%93%A1%E3%81%8C%E3%81%94%E8%87%AA%E5%88%86%E3%81%AE%E3%82%B9%E3%83%9E%E3%83%9B%E3%81%A7%E4%BD%BF%E3%81%A3%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%EF%BC%88DX%E3%83%99%E3%82%A2%E3%83%BC%E3%82%BA%EF%BC%89%E3%80%82%0Ahttps%3A%2F%2Fdxbears1972-maker.github.io%2F%3Futm_source%3Dline%26utm_medium%3Dshare"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 4.5h16a1.5 1.5 0 0 1 1.5 1.5v10a1.5 1.5 0 0 1-1.5 1.5H10l-5 4v-4H4A1.5 1.5 0 0 1 2.5 16V6A1.5 1.5 0 0 1 4 4.5z"/><path d="M7.5 9.5h9M7.5 13h6"/></svg>LINEで送る</a></p>
+  <h2>このページを、仲間や幹事さんに</h2>
+  <p><a class="lineb" href="https://line.me/R/share?text=%E5%B1%B1%E3%81%AE%E4%BC%9A%E3%81%AE%E9%81%8B%E5%96%B6%E3%82%A2%E3%83%97%E3%83%AA%E3%81%A8%E3%80%81%E7%9B%B8%E4%B9%97%E3%82%8A%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E3%81%AE%E5%89%B2%E3%82%8A%E5%8B%98%E3%81%AE%E9%81%93%E5%85%B7%E3%80%82DX%E3%83%99%E3%82%A2%E3%83%BC%E3%82%BA%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A7%E3%81%99%E3%80%82%0Ahttps%3A//dxbears1972-maker.github.io/%3Futm_source%3Dline%26utm_medium%3Dshare">LINE で送る</a></p>
 
   <div class="contact" id="contact">
     <h2>お問い合わせ</h2>
-    <p>ご相談・ご質問は、お問い合わせフォームからお気軽にどうぞ。おおむね3〜5日以内にお返事いたします。</p>
+    <p>ご相談・ご質問は、お問い合わせフォームからお気軽にどうぞ。おおむね3〜5日以内にお返事いたします。LINE でも、ひとことだけで聞けます。</p>
     <p><a class="formbtn" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/toiawase/#contact">お問い合わせフォームを開く</a></p>
-    <p class="note">フォームが使えないときは、メールでも受け付けています：<a href="mailto:dxbears.office@gmail.com?subject=%E3%82%AF%E3%83%A9%E3%83%96%E9%81%8B%E5%96%B6%E3%82%A2%E3%83%97%E3%83%AA%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6&amp;body=%0A%E3%82%AF%E3%83%A9%E3%83%96%E5%90%8D%EF%BC%9A%0A%E3%81%8A%E5%90%8D%E5%89%8D%EF%BC%9A%0A%E4%BC%9A%E5%93%A1%E6%95%B0%EF%BC%9A%E7%B4%84%E3%80%80%E3%80%80%E5%90%8D%0A%E3%81%94%E8%B3%AA%E5%95%8F%E3%83%BB%E3%81%94%E8%A6%81%E6%9C%9B%EF%BC%9A%0A">dxbears.office@gmail.com</a></p>
-    <p class="note">屋号：DXベアーズ（福岡県）／個人で運営しております。<br>ご訪問しての対応は承っておりません。オンラインとメールでのご対応となります。</p>
+    <p class="note">フォームが使えないときは、メールでも受け付けています：<a href="mailto:dxbears.office@gmail.com">dxbears.office@gmail.com</a></p>
+    <p class="note">屋号：DXベアーズ（福岡県）／個人で運営しております。ご訪問しての対応は承っておりません。オンラインとメールでのご対応となります。</p>
   </div>
 
 </main>
@@ -297,6 +230,6 @@ html{scroll-padding-top:150px}
 <footer>
   <div class="wrap">© DXベアーズ<br><small>このサイトは、見られた数を知るために Google アナリティクスを使っています（お名前など、個人が分かる情報は集めていません）。</small></div>
 </footer>
-
+<script>(function(){var GL="、。，．・：；？！」』）］｝〕〉》】…‥％,.:;?!)]}%",NS=GL+"ーぁぃぅぇぉっゃゅょゎァィゥェォッャュョヮヵヶ々ゝゞヽヾ",OP="「『（［｛〔〈《【([{",AJ=/[0-9A-Za-z０-９Ａ-Ｚａ-ｚ,.\-+\/:@#&_~]/,DG=/[0-9０-９]/,SK={SCRIPT:1,STYLE:1,NOSCRIPT:1,TEXTAREA:1,SELECT:1,OPTION:1,PRE:1,CODE:1,svg:1,IMG:1,INPUT:1,IFRAME:1,VIDEO:1},NO={A:1,BUTTON:1,LABEL:1,SUMMARY:1},SP=[],tm,lw=window.innerWidth;function ds(n){return getComputedStyle(n).display}function un(s){var p=s.parentNode;if(!p)return;while(s.firstChild)p.insertBefore(s.firstChild,s);p.removeChild(s);p.normalize()}function jn(q){var x=q[0],y=q[1];while(y.firstChild)x.appendChild(y.firstChild);if(y.parentNode)y.parentNode.removeChild(y);x.normalize()}function runs(E){var o=[],c=[];(function w(p){for(var n=p.firstChild;n;n=n.nextSibling){if(n.nodeType===3){c.push(n);continue}if(n.nodeType!==1||SK[n.tagName])continue;if(n.tagName==="BR"){o.push(c);c=[];continue}var d=ds(n);if(d==="none")continue;if(d==="inline"||d==="contents"){w(n);continue}if(d.indexOf("inline")!==0){o.push(c);c=[]}}})(E);o.push(c);return o}function lines(ns){var L=[],r=document.createRange();for(var i=0;i<ns.length;i++){r.selectNodeContents(ns[i]);var q=r.getClientRects();for(var j=0;j<q.length;j++){var a=q[j];if(a.width<1)continue;var m=(a.top+a.bottom)/2,z=L[L.length-1];if(!z||m>z.b)L.push({t:a.top,b:a.bottom,l:a.left,r:a.right});else{z.l=Math.min(z.l,a.left);z.r=Math.max(z.r,a.right);z.t=Math.min(z.t,a.top);z.b=Math.max(z.b,a.bottom)}}}return L}function chs(ns){var c=[];for(var i=0;i<ns.length;i++){var t=ns[i].data;for(var k=0;k<t.length;k++)c.push([ns[i],k,t.charAt(k)])}return c}function lastN(ns,L){var z=L[L.length-1],c=chs(ns),r=document.createRange(),n=0;for(var i=c.length-1;i>=0&&n<4;i--){if(/\s/.test(c[i][2]))continue;r.setStart(c[i][0],c[i][1]);r.setEnd(c[i][0],c[i][1]+1);var q=r.getClientRects();if(!q.length)continue;var a=q[q.length-1];if((a.top+a.bottom)/2<z.t)break;n++}return n}function bad(ns){var L=lines(ns);return L.length>1&&lastN(ns,L)<4?L.length:0}function wrap(ns){var c=chs(ns),e=c.length,g,k,m;while(e>0&&/\s/.test(c[e-1][2]))e--;g=e;k=0;while(g>0&&k<4){g--;if(!/\s/.test(c[g][2]))k++}for(m=1;m&&g>0;){m=0;var p=c[g-1][2],q=c[g][2];if(AJ.test(p)&&AJ.test(q)||DG.test(p)&&!/\s/.test(q)||NS.indexOf(q)>=0||OP.indexOf(p)>=0||/\s/.test(q)){g--;m=1}}if(g<=0)return null;var h=e;while(h>g+1&&GL.indexOf(c[h-1][2])>=0)h--;var S=c[g][0],o=c[g][1],T=c[h-1][0],r=document.createRange();r.setStart(S,o);r.setEnd(T,c[h-1][1]+1);var C=r.commonAncestorContainer,P=C.nodeType===3?C.parentNode:C,sp=null;if(/flex|grid/.test(ds(P)))return null;if(C.nodeType!==3){var x=S,y=T;while(x.parentNode!==C)x=x.parentNode;while(y.parentNode!==C)y=y.parentNode;for(var n=x;n;n=n.nextSibling){if(n.nodeType===1){if(ds(n)!=="inline")return null;var u=n.getElementsByTagName("*");for(k=0;k<u.length;k++)if(u[k].tagName==="BR"||ds(u[k])!=="inline")return null}if(n===y)break}if(x!==S){if(S.parentNode!==x||NO[x.tagName])return null;if(o>0||S!==x.firstChild){var S2=o>0?S.splitText(o):S,x2=x.cloneNode(false);x2.removeAttribute("id");while(S2){var nx=S2.nextSibling;x2.appendChild(S2);S2=nx}x.parentNode.insertBefore(x2,x.nextSibling);sp=[x,x2];x=x2}r.setStartBefore(x)}if(y!==T)r.setEndAfter(y)}if(r.toString().replace(/\s/g,"").length>12){if(sp)jn(sp);return null}var s=document.createElement("kp-nw");s.style.whiteSpace="nowrap";try{r.surroundContents(s)}catch(z){if(sp)jn(sp);return null}if(sp)SP.push(sp);return [s,sp]}function run(){var a=document.querySelectorAll("kp-nw"),i,k;for(i=a.length-1;i>=0;i--)un(a[i]);for(i=SP.length-1;i>=0;i--)jn(SP[i]);SP=[];var A=document.body.getElementsByTagName("*"),J=[];for(i=0;i<A.length;i++){var E=A[i];if(SK[E.tagName])continue;var d=ds(E);if(d==="inline"||d==="none"||d==="contents")continue;var t=false;for(var n=E.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&/\S/.test(n.data)){t=true;break}if(n.nodeType===1&&!SK[n.tagName]&&/\S/.test(n.textContent)&&ds(n)==="inline"){t=true;break}}if(!t)continue;var R=runs(E);for(k=0;k<R.length;k++){if(!R[k].length)continue;var b0=bad(R[k]);if(b0)J.push([E,k,b0,R[k]])}}for(i=J.length-1;i>=0;i--)J[i].push(wrap(J[i][3]));for(i=0;i<J.length;i++){var j=J[i],w=j[4];if(!w)continue;var ns=runs(j[0])[j[1]],ok=!!ns;if(ok){var L2=lines(ns),bb=j[0].getBoundingClientRect();ok=L2.length===j[2]&&lastN(ns,L2)>=4;for(k=0;k<L2.length;k++)if(L2[k].r>bb.right+1||L2[k].l<bb.left-1)ok=false}if(!ok){un(w[0]);if(w[1]){jn(w[1]);SP.splice(SP.indexOf(w[1]),1)}}}}function go(){clearTimeout(tm);tm=setTimeout(run,60)}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go();window.addEventListener("load",go);window.addEventListener("resize",function(){if(window.innerWidth!==lw){lw=window.innerWidth;go()}});document.addEventListener("toggle",go,true);document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest(".mb"))go()},true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(go);})();</script>
 </body>
 </html>

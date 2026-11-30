@@ -4,6 +4,7 @@ Disallow: /ohc-calendar/
 Allow: /ohc-calendar/promo/
 Disallow: /club-calendar/
 Allow: /club-calendar/warikan/
+Allow: /club-calendar/mochiyori/
 Disallow: /ohc-carpool/
 
 Sitemap: https://dxbears1972-maker.github.io/sitemap.xml
