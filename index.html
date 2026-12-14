@@ -46,13 +46,26 @@
   a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
   .ic{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
   /* ヘッダー */
+  /* 2026-12-15 ヘッダーの帯を大きく：顔のアイコン・押せる見た目・スマホでは追いかけない（只隈さん 12/15 08:23） */
   .site{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-  .site-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:6px 12px}
+  .site-in{max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 12px 10px}
   .site .logo img{height:46px;width:auto;display:block}
-  .site nav{display:flex;flex-wrap:wrap;gap:4px 6px;margin-left:auto}
-  .site nav a{color:#0D4C30;font-weight:700;font-size:15px;text-decoration:none;border:2px solid #0D4C30;border-radius:999px;padding:3px 11px;line-height:1.5;white-space:nowrap}
-  .site nav a:hover{background:#eef6f1}
-  @media(max-width:620px){.site nav{margin-left:0;width:100%}.site nav a{font-size:14px;padding:2px 9px}}
+  .gnav{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
+  .gnav a{display:flex;align-items:center;gap:8px;color:#0D4C30;font-weight:700;font-size:16px;line-height:1.3;text-decoration:none;background:#fff;border:2px solid #0D4C30;border-radius:14px;padding:6px 12px 6px 7px;box-shadow:0 3px 0 #0D4C30;transition:transform .05s,box-shadow .05s}
+  .gnav a:hover{background:#eef6f1}
+  .gnav a:active{transform:translateY(3px);box-shadow:0 0 0 #0D4C30}
+  .gnav img{width:40px;height:40px;flex:none;border-radius:50%}
+  .gnav svg{width:30px;height:30px;flex:none;margin:0 2px;fill:none;stroke:#0D4C30;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .gnav small{display:block;font-size:12.5px;font-weight:400;color:#3d4a42}
+  .gnav .sub{background:#E8F4E9}
+  @media(max-width:760px){
+    html{scroll-padding-top:12px}
+    .site{position:static}
+    .gnav{margin-left:0;width:100%;display:grid;grid-template-columns:repeat(6,1fr);gap:9px 8px}
+    .gnav a{grid-column:span 2;flex-direction:column;justify-content:flex-start;text-align:center;gap:4px;padding:8px 4px 9px;font-size:16px}
+    .gnav a.sub{grid-column:span 3;flex-direction:row;justify-content:center;font-size:16.5px;padding:9px 6px}
+    .gnav img{width:52px;height:52px}
+  }
   main{padding:20px 0 10px}
   .intro h1{font-size:clamp(23px,5.6vw,30px);line-height:1.45;margin:6px 0 6px;color:var(--green)}
   .intro p{margin:0 0 18px;color:var(--muted)}
@@ -62,15 +75,18 @@
   /* 何をしたいですか */
   .pick{display:grid;gap:14px;margin:10px 0 6px}
   @media(min-width:760px){.pick{grid-template-columns:repeat(3,1fr)}}
-  .pc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--green);border-radius:14px;padding:14px 16px 12px}
+  .pc{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--card);border:3px solid var(--green);border-radius:14px;padding:14px 16px 0;overflow:hidden;box-shadow:0 5px 0 var(--green);margin-bottom:5px;transition:transform .05s,box-shadow .05s}
   .pc:hover{background:var(--soft)}
+  .pc:active{transform:translateY(5px);box-shadow:0 0 0 var(--green)}
   .pc .q{display:flex;gap:10px;align-items:flex-start;font-weight:700;font-size:18px;line-height:1.5}
   .pc .q svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--green);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .pc .d{display:block;color:var(--muted);font-size:15.5px;line-height:1.7;margin:8px 0 10px}
-  .pc .go{margin-top:auto;display:block;text-align:center;background:var(--green);color:#fff;font-weight:700;border-radius:999px;padding:8px 10px;font-size:17px}
-  @media (prefers-color-scheme: dark){.pc .go{color:#14171a}}
-  .pc .go b{font-size:19px}
-  @media(min-width:760px){.pc .go{font-size:15px}.pc .go b{font-size:17px}}
+  /* 2026-12-15 中の「〜を見る」ボタンをやめ、枠の下の帯に商品名と顔と › （枠ぜんたいがボタン） */
+  .pc .go{margin:auto -16px 0;display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;padding:9px 14px 9px 12px}
+  .pc .go img{width:44px;height:44px;border-radius:50%;flex:none;background:#fff}
+  .pc .go b{flex:1;font-size:20px;line-height:1.3}
+  .pc .go i{font-style:normal;flex:none;display:flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#0D4C30;font-size:26px;font-weight:700;line-height:1;padding-bottom:3px}
+  @media (prefers-color-scheme: dark){.pc .go{color:#14171a}.pc .go i{background:#14171a;color:#7fbf87}}
   /* 一覧表（行＝商品。スマホは商品ごとのカードに） */
   .tblw{border:1px solid var(--line);border-radius:12px;margin:8px 0 6px;overflow:hidden}
   table.cmp{border-collapse:collapse;width:100%;font-size:15.5px;line-height:1.65;background:var(--card)}
@@ -97,6 +113,17 @@
   /* 商品ごとの段 */
   .prod{border:2px solid var(--line);border-left:8px solid var(--green);border-radius:12px;padding:16px 18px 8px;margin:18px 0;background:var(--card)}
   .prod h2{margin:0 0 6px}
+  /* 2026-12-15 商品の段の表題を押せる帯に（只隈さん 08:29「表題よりボタンが目立っており、どこからどこまでがわりかんドライブかわからない」）。行き先は段のいちばん上のボタンと同じ */
+  .prod .ph{margin:-16px -18px 14px}
+  .prod .ph a{display:flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;padding:10px 12px 10px 16px;border-radius:0 9px 0 0;min-height:84px}
+  .prod .ph a:hover{background:var(--g2)}
+  .prod .ph .t{flex:1;min-width:0;font-size:clamp(24px,6.6vw,30px);line-height:1.3}
+  .prod .ph .t small{display:block;font-size:14.5px;font-weight:400;line-height:1.5;margin-top:3px;color:inherit;opacity:.92}
+  .prod .ph .hi{display:none}
+  .prod .ph img{flex:none;height:72px;width:auto;margin:-4px 0 -6px}
+  .prod .ph i{font-style:normal;flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:#fff;color:#0D4C30;font-size:28px;font-weight:700;line-height:1;padding-bottom:3px}
+  @media (prefers-color-scheme: dark){.prod .ph a{color:#14171a}.prod .ph i{background:#14171a;color:#7fbf87}}
+  .contact .chara{float:right;width:88px;height:auto;margin:0 0 6px 10px}
   .prod .hand{font-weight:700;font-size:18px;line-height:1.6;margin:0 0 10px}
   .prod ul{margin:0 0 14px;padding-left:1.2em} .prod li{margin-bottom:6px}
   .btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:999px;padding:11px 14px;margin:0 0 10px;font-size:18px;max-width:460px}
@@ -137,8 +164,12 @@
 
 <header class="site"><div class="site-in">
   <a class="logo" href="https://dxbears1972-maker.github.io/"><img src="https://dxbears1972-maker.github.io/ohc-calendar/promo/dxbears-logo.svg" width="163" height="46" alt="DXベアーズ（トップへ）"></a>
-  <nav aria-label="ページの案内">
-    <a href="#yoriai">よりあい帳</a><a href="#warikan">わりかんドライブ</a><a href="#mochiyori">もちより帳</a><a href="#hikaku">料金の一覧</a><a href="#contact">お問い合わせ</a>
+  <nav class="gnav" aria-label="ページの案内">
+    <a href="#yoriai"><img src="img/face_usagi.webp" width="56" height="56" alt=""><span>よりあい帳<small>山の会の運営</small></span></a>
+    <a href="#warikan"><img src="img/face_tanuki.webp" width="56" height="56" alt=""><span>わりかん<wbr>ドライブ<small>相乗りの割り勘</small></span></a>
+    <a href="#mochiyori"><img src="img/face_risu.webp" width="56" height="56" alt=""><span>もちより帳<small>キャンプ・BBQ</small></span></a>
+    <a class="sub" href="#hikaku"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3l6 8 6-8"/><path d="M12 11v10M7 13h10M7 17h10"/></svg><span>料金の一覧</span></a>
+    <a class="sub" href="#contact"><img src="img/face_kuma.webp" width="56" height="56" alt=""><span>お問い合わせ</span></a>
   </nav>
 </div></header>
 
@@ -151,9 +182,9 @@
 
   <h2 id="pick"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18"/><path d="M5 6h11l3 2.5-3 2.5H5z"/><path d="M8.5 21h7"/></svg>何をしたいですか？<small>いちばん近いものを選んでください</small></h2>
   <div class="pick">
-    <a class="pc" href="#yoriai"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg><span>会の予定・出欠・車の手配・精算を、会のみんなでまとめたい</span></span><span class="d">山の会・ハイキングクラブなど、毎月の例会がある会に。会のみなさんが、スマホに慣れていなくても。導入はこちらでお手伝いします。</span><span class="go"><b>よりあい帳</b> を見る ›</span></a>
-    <a class="pc" href="#warikan"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5h14M6.5 16.5l1.6-5.2a2 2 0 0 1 1.9-1.4h4a2 2 0 0 1 1.9 1.4l1.6 5.2"/><rect x="3.5" y="16.5" width="17" height="3" rx="1"/><circle cx="7.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="20.5" r="1.3"/></svg><span>相乗りのガソリン代・高速代を、1人いくらに割りたい</span></span><span class="d">ドライブ・送り迎え・山行の相乗りに。出発地・行き先・人数を入れるだけ。登録なし・無料です。</span><span class="go"><b>わりかんドライブ</b> を見る ›</span></a>
-    <a class="pc" href="#mochiyori"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9.5 20l2.5-5 2.5 5"/></svg><span>キャンプ・BBQ の交通費・食べ物・道具代を、まとめて割りたい</span></span><span class="d">登録なし。LINE のリンクひとつで、仲間だけで始められます。お酒は飲む人だけで割れます。</span><span class="go"><b>もちより帳</b> を見る ›</span></a>
+    <a class="pc" href="#yoriai"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg><span>会の予定・出欠・車の手配・精算を、会のみんなでまとめたい</span></span><span class="d">山の会・ハイキングクラブなど、毎月の例会がある会に。会のみなさんが、スマホに慣れていなくても。導入はこちらでお手伝いします。</span><span class="go"><img src="img/face_usagi.webp" width="56" height="56" alt=""><b>よりあい帳</b><i aria-hidden="true">›</i></span></a>
+    <a class="pc" href="#warikan"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5h14M6.5 16.5l1.6-5.2a2 2 0 0 1 1.9-1.4h4a2 2 0 0 1 1.9 1.4l1.6 5.2"/><rect x="3.5" y="16.5" width="17" height="3" rx="1"/><circle cx="7.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="20.5" r="1.3"/></svg><span>相乗りのガソリン代・高速代を、1人いくらに割りたい</span></span><span class="d">ドライブ・送り迎え・山行の相乗りに。出発地・行き先・人数を入れるだけ。登録なし・無料です。</span><span class="go"><img src="img/face_tanuki.webp" width="56" height="56" alt=""><b>わりかんドライブ</b><i aria-hidden="true">›</i></span></a>
+    <a class="pc" href="#mochiyori"><span class="q"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9.5 20l2.5-5 2.5 5"/></svg><span>キャンプ・BBQ の交通費・食べ物・道具代を、まとめて割りたい</span></span><span class="d">登録なし。LINE のリンクひとつで、仲間だけで始められます。お酒は飲む人だけで割れます。</span><span class="go"><img src="img/face_risu.webp" width="56" height="56" alt=""><b>もちより帳</b><i aria-hidden="true">›</i></span></a>
   </div>
 
   <section class="maker" id="maker">
@@ -204,7 +235,7 @@
   <p class="note">よりあい帳は、お試しだけで終わりにされた場合、費用はかかりません。お試しが自動で有料に切り替わることもありません。</p>
 
   <section class="prod" id="yoriai">
-    <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg>よりあい帳<small>山の会・ハイキングクラブの運営アプリ</small></h2>
+    <h2 class="ph"><a href="https://dxbears1972-maker.github.io/ohc-calendar/promo/"><span class="t"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="16.5" rx="2"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m8.5 15.5 2.5 2.5 4.5-5"/></svg>よりあい帳<small>山の会・ハイキングクラブの運営アプリ</small></span><img src="img/usagi_yorokobi.webp" width="100" height="78" alt="" loading="lazy"><i aria-hidden="true">›</i></a></h2>
     <p class="hand">会のみなさんが、スマホに慣れていなくても。導入はこちらでお手伝いします。</p>
     <ul>
       <li>予定の共有・出欠のとりまとめ・車の手配・マイカー代の精算を、ひとつのアプリで</li>
@@ -225,7 +256,7 @@
   </section>
 
   <section class="prod" id="warikan">
-    <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16.5h14M6.5 16.5l1.6-5.2a2 2 0 0 1 1.9-1.4h4a2 2 0 0 1 1.9 1.4l1.6 5.2"/><rect x="3.5" y="16.5" width="17" height="3" rx="1"/><circle cx="7.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="20.5" r="1.3"/></svg>わりかんドライブ<small>相乗りのガソリン代・高速代の割り勘</small></h2>
+    <h2 class="ph"><a href="https://dxbears1972-maker.github.io/club-calendar/warikan/"><span class="t"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 16.5h14M6.5 16.5l1.6-5.2a2 2 0 0 1 1.9-1.4h4a2 2 0 0 1 1.9 1.4l1.6 5.2"/><rect x="3.5" y="16.5" width="17" height="3" rx="1"/><circle cx="7.5" cy="20.5" r="1.3"/><circle cx="16.5" cy="20.5" r="1.3"/></svg>わりかんドライブ<small>相乗りのガソリン代・高速代の割り勘</small></span><img src="img/tanuki_yorokobi.webp" width="100" height="78" alt="" loading="lazy"><i aria-hidden="true">›</i></a></h2>
     <p class="hand">出発地・行き先・人数を入れるだけ。登録なし・無料です。</p>
     <ul>
       <li>ガソリン代と高速代（乗る日と ETC・現金に合わせた概算）から、1人あたりの金額を出します</li>
@@ -239,7 +270,7 @@
   </section>
 
   <section class="prod" id="mochiyori">
-    <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9.5 20l2.5-5 2.5 5"/></svg>もちより帳<small>キャンプ・BBQ の交通費・食べ物・道具の割り勘</small></h2>
+    <h2 class="ph"><a href="https://dxbears1972-maker.github.io/club-calendar/mochiyori/"><span class="t"><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 20 12 4l9 16z"/><path d="M12 4v16M9.5 20l2.5-5 2.5 5"/></svg>もちより帳<small>キャンプ・BBQ の交通費・食べ物・道具の割り勘</small></span><img src="img/risu_yorokobi.webp" width="100" height="78" alt="" loading="lazy"><i aria-hidden="true">›</i></a></h2>
     <p class="hand">登録なし。LINE のリンクひとつで、仲間だけで始められます。</p>
     <p><span class="free">2027年3月末まで、すべての機能が無料</span></p>
     <ul>
@@ -258,6 +289,7 @@
   <p><a class="lineb" href="https://line.me/R/share?text=%E5%B1%B1%E3%81%AE%E4%BC%9A%E3%81%AE%E9%81%8B%E5%96%B6%E3%82%A2%E3%83%97%E3%83%AA%E3%81%A8%E3%80%81%E7%9B%B8%E4%B9%97%E3%82%8A%E3%83%BB%E3%82%AD%E3%83%A3%E3%83%B3%E3%83%97%E3%81%AE%E5%89%B2%E3%82%8A%E5%8B%98%E3%81%AE%E9%81%93%E5%85%B7%E3%80%82DX%E3%83%99%E3%82%A2%E3%83%BC%E3%82%BA%E3%81%AE%E3%83%9B%E3%83%BC%E3%83%A0%E3%83%9A%E3%83%BC%E3%82%B8%E3%81%A7%E3%81%99%E3%80%82%0Ahttps%3A//dxbears1972-maker.github.io/%3Futm_source%3Dline%26utm_medium%3Dshare">LINE で送る</a></p>
 
   <div class="contact" id="contact">
+    <img class="chara" src="img/kuma_warai.webp" alt="" loading="lazy">
     <h2><svg class="hi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>お問い合わせ</h2>
     <p>ご相談・ご質問は、お問い合わせフォームからお気軽にどうぞ。おおむね3〜5日以内にお返事いたします。LINE でも、ひとことだけで聞けます。こちらからお電話はしません。</p>
     <p><a class="formbtn" href="https://dxbears1972-maker.github.io/ohc-calendar/promo/toiawase/#contact">お問い合わせフォームを開く</a></p>
