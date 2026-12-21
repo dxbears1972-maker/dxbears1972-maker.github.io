@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-31X95ZVS17"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('dxb_me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('dxb_me');}catch(x){}var dxbMe=false;try{dxbMe=localStorage.getItem('dxb_me')==='1'}catch(x){}gtag('js',new Date());gtag('config','G-31X95ZVS17',dxbMe?{traffic_type:'internal'}:{});</script>
-<!-- 2026-12-21 ヒッチハイクアプリ（名前は仮）の事前登録のページ。現在地＝C:\Users\Owner\OneDrive\100_DXベアーズ\◆ヒッチハイクアプリ\_AI\00_現在地.md -->
-<title>SAのりつぎ（仮）｜高速の相乗り・事前登録｜DXベアーズ</title>
-<meta name="description" content="1人で高速を走る人と、乗せてほしい人を、SA・PA でつなぐ相乗りを準備中です。合わなければ、そこから高速バスへ。お金は割り勘だけ。いまは事前登録の受付中（無料・30秒）。">
+<!-- 2026-12-21 ヒッチハイクアプリ（表の名前は「ついでのり」・12/22 決定）の事前登録のページ。現在地＝C:\Users\Owner\OneDrive\100_DXベアーズ\◆ヒッチハイクアプリ\_AI\00_現在地.md -->
+<title>ついでのり｜SA・PA でつなぐ高速の相乗り・事前登録｜DXベアーズ</title>
+<meta name="description" content="ついでのり＝行く人の車に、ついでに乗る相乗り。1人で高速を走る人と、乗せてほしい人を、SA・PA でつなぐ準備をしています。合わなければ、そこから高速バスへ。お金は割り勘だけ。いまは事前登録の受付中（無料・30秒）。">
 <link rel="canonical" href="https://dxbears1972-maker.github.io/hitch/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SAのりつぎ（仮）｜高速の相乗り・事前登録">
+<meta property="og:title" content="ついでのり｜SA・PA でつなぐ高速の相乗り・事前登録">
 <meta property="og:description" content="1人で高速を走る人と、乗せてほしい人を SA・PA でつなぐ。合わなければ高速バスへ。事前登録 受付中（無料・30秒）。">
 <meta property="og:url" content="https://dxbears1972-maker.github.io/hitch/">
 <meta property="og:site_name" content="DXベアーズ">
@@ -28,6 +28,9 @@ header{background:var(--green);color:#fff;padding:36px 0 30px}
 header small{opacity:.85}
 h1{font-size:1.6rem;line-height:1.4;margin:.3em 0 .4em}
 .lead{font-size:1.05rem;margin:0}
+/* 12/22 名前は2色で切れ目を見せる（ついで／のり） */
+.n1{color:#fff}.n2{color:#F2C14E}
+.nori{margin:.6em 0 0;font-size:.95rem;opacity:.92}
 .btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:10px;padding:14px 22px;font-size:1.05rem;cursor:pointer}
 .btn:disabled{opacity:.6;cursor:default}
 header .btn{margin-top:18px}
@@ -67,9 +70,10 @@ footer a{color:var(--g2)}
 </head>
 <body>
 <header><div class="wrap">
-  <small>DXベアーズ｜準備中のサービス（名前は仮）</small>
-  <h1>SAのりつぎ（仮）<br>高速の相乗りを、<span style="white-space:nowrap">SA・PA で。</span></h1>
-  <p class="lead">1人で高速を走る人と、乗せてほしい人をつなぎます。<br>合わなければ、そこから高速バスへ。</p>
+  <small>DXベアーズ｜準備中のサービス</small>
+  <h1><span class="n1">ついで</span><span class="n2">のり</span><br>高速の相乗りを、<span style="white-space:nowrap">SA・PA で。</span></h1>
+  <p class="lead">行く人の車に、ついでに乗る。<br>1人で高速を走る人と、乗せてほしい人をつなぎます。<br>合わなければ、そこから高速バスへ。</p>
+  <p class="nori">「のり」は、乗り・有明の海苔・人をつなぐ糊。</p>
   <a class="btn" href="#touroku">事前登録する（無料・30秒）</a>
 </div></header>
 
@@ -221,7 +225,7 @@ $('f').addEventListener('submit',function(e){
     $('done').scrollIntoView({behavior:'smooth'});
   }).catch(function(){msg.textContent='うまく送れませんでした。時間をおいてもう一度お試しください';$('send').disabled=false;});
 });
-$('shareX').href='https://x.com/intent/post?text='+encodeURIComponent('高速の相乗りを SA・PA でつなぐサービスの事前登録をしました（無料・30秒）')+'&url='+encodeURIComponent('https://dxbears1972-maker.github.io/hitch/');
+$('shareX').href='https://x.com/intent/post?text='+encodeURIComponent('高速の相乗り「ついでのり」の事前登録をしました（無料・30秒）')+'&url='+encodeURIComponent('https://dxbears1972-maker.github.io/hitch/');
 </script>
 </body>
 </html>
