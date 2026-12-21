@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-31X95ZVS17"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}try{var q=location.search;if(/[?&]me=1(&|$)/.test(q))localStorage.setItem('dxb_me','1');if(/[?&]me=0(&|$)/.test(q))localStorage.removeItem('dxb_me');}catch(x){}var dxbMe=false;try{dxbMe=localStorage.getItem('dxb_me')==='1'}catch(x){}gtag('js',new Date());gtag('config','G-31X95ZVS17',dxbMe?{traffic_type:'internal'}:{});</script>
+<!-- 2026-12-21 ヒッチハイクアプリ（名前は仮）の事前登録のページ。現在地＝C:\Users\Owner\OneDrive\100_DXベアーズ\◆ヒッチハイクアプリ\_AI\00_現在地.md -->
+<title>SAのりつぎ（仮）｜高速の相乗り・事前登録｜DXベアーズ</title>
+<meta name="description" content="1人で高速を走る人と、乗せてほしい人を、SA・PA でつなぐ相乗りを準備中です。合わなければ、そこから高速バスへ。お金は割り勘だけ。いまは事前登録の受付中（無料・30秒）。">
+<link rel="canonical" href="https://dxbears1972-maker.github.io/hitch/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SAのりつぎ（仮）｜高速の相乗り・事前登録">
+<meta property="og:description" content="1人で高速を走る人と、乗せてほしい人を SA・PA でつなぐ。合わなければ高速バスへ。事前登録 受付中（無料・30秒）。">
+<meta property="og:url" content="https://dxbears1972-maker.github.io/hitch/">
+<meta property="og:site_name" content="DXベアーズ">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/dxbears-mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--fg:#1f2328;--muted:#5b6570;--line:#dfe4e0;--green:#0D4C30;--g2:#2E6B34;--soft:#E8F4E9;--orange:#c86a1e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;color:var(--fg);line-height:1.7;background:#fff}
+.wrap{max-width:720px;margin:0 auto;padding:0 18px}
+header{background:var(--green);color:#fff;padding:36px 0 30px}
+header small{opacity:.85}
+h1{font-size:1.6rem;line-height:1.4;margin:.3em 0 .4em}
+.lead{font-size:1.05rem;margin:0}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;border:0;border-radius:10px;padding:14px 22px;font-size:1.05rem;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:default}
+header .btn{margin-top:18px}
+h2{font-size:1.25rem;color:var(--green);margin:36px 0 10px}
+.points{display:grid;gap:12px}
+.point{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
+.point b{color:var(--green)}
+.count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
+.count div{background:var(--soft);border-radius:12px;padding:12px 4px}
+.count strong{display:block;font-size:1.7rem;color:var(--green)}
+#map{height:340px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
+form{border:2px solid var(--green);border-radius:14px;padding:18px;margin-top:8px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:700;margin-bottom:6px}
+.opt{color:var(--muted);font-weight:400;font-size:.9rem}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices label{border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.choices input{margin-right:4px}
+select,input[type=text]{width:100%;font-size:1rem;padding:10px;border:1px solid #b8c2bc;border-radius:8px;margin-top:6px}
+.hp{position:absolute;left:-9999px}
+.note{color:var(--muted);font-size:.9rem}
+#msg{margin-top:12px;font-weight:700}
+#done{display:none;background:var(--soft);border-radius:14px;padding:18px;margin-top:8px}
+.line{background:#06C755}
+footer{margin:48px 0 0;padding:22px 0 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer a{color:var(--g2)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <small>DXベアーズ｜準備中のサービス（名前は仮）</small>
+  <h1>SAのりつぎ（仮）<br>高速の相乗りを、<span style="white-space:nowrap">SA・PA で。</span></h1>
+  <p class="lead">1人で高速を走る人と、乗せてほしい人をつなぎます。<br>合わなければ、そこから高速バスへ。</p>
+  <a class="btn" href="#touroku">事前登録する（無料・30秒）</a>
+</div></header>
+
+<main class="wrap">
+  <h2>どんなもの？</h2>
+  <div class="points">
+    <div class="point"><b>お金は割り勘だけ。</b>ガソリン代・高速代・駐車場代を、乗った人で割ります。謝礼は受け取れません（受け取ると白タクになるため）。割り勘はアプリが自動で出します。</div>
+    <div class="point"><b>待ち合わせは、乗り降りしてよい所だけ。</b>SA・PA、ハイウェイオアシス、一般道の側にある高速バス停の駐車場。高速道路の本線上のバス停では、一般の車の乗り降りは法律で禁止なので、選べないようにします。</div>
+    <div class="point"><b>合わなくても大丈夫。</b>SA やバス停からは高速バスで先へ行けます。</div>
+    <div class="point"><b>安心のしくみ。</b>車の番号の登録、いまどこを走っているかの表示、乗ったあと・乗せたあとにお互い☆で評価。</div>
+    <div class="point"><b>当面は無料。</b>いまは登録してくださる方を集めている段階です。始まったらお知らせします。</div>
+  </div>
+
+  <h2>いま登録してくださった方</h2>
+  <div class="count">
+    <div><strong id="nDrive">—</strong>乗せる</div>
+    <div><strong id="nRide">—</strong>乗る</div>
+    <div><strong id="nBoth">—</strong>どちらも</div>
+  </div>
+  <div id="map" aria-label="登録した方の都道府県の地図"></div>
+  <p class="note">地図の丸は都道府県ごとの人数です（家の場所は出しません）。</p>
+
+  <h2 id="touroku">事前登録（30秒）</h2>
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>どちらですか？</legend>
+      <div class="choices">
+        <label><input type="radio" name="role" value="drive">乗せる（1人で走ることが多い）</label>
+        <label><input type="radio" name="role" value="ride">乗せてほしい</label>
+        <label><input type="radio" name="role" value="both">どちらも</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>よく出る所</legend>
+      <select id="fromPref"><option value="">都道府県を選ぶ</option></select>
+      <input type="text" id="fromPlace" maxlength="40" placeholder="市町村・IC・SA など（なくてよい・住所は書かないで）">
+    </fieldset>
+    <fieldset>
+      <legend>よく行く先</legend>
+      <select id="toPref"><option value="">都道府県を選ぶ</option></select>
+      <input type="text" id="toPlace" maxlength="40" placeholder="市町村・IC・SA など（なくてよい）">
+    </fieldset>
+    <fieldset>
+      <legend>よく走る日 <span class="opt">（いくつでも・なくてよい）</span></legend>
+      <div class="choices">
+        <label><input type="checkbox" name="days" value="平日">平日</label>
+        <label><input type="checkbox" name="days" value="土曜">土曜</label>
+        <label><input type="checkbox" name="days" value="日曜・祝日">日曜・祝日</label>
+        <label><input type="checkbox" name="days" value="決まっていない">決まっていない</label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>ニックネーム <span class="opt">（なくてよい）</span></legend>
+      <input type="text" id="nick" maxlength="40" placeholder="例：みやまのクマ">
+    </fieldset>
+    <input type="text" name="website" id="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <fieldset>
+      <div class="choices"><label><input type="checkbox" id="adult">18歳以上です</label></div>
+    </fieldset>
+    <button class="btn" id="send" type="submit">登録する</button>
+    <div id="msg" role="status"></div>
+    <p class="note">本名・電話番号・住所・メールアドレス・車の番号はお聞きしません。登録の中身は、このサービスを作る準備と、上の人数・地図を出すことだけに使い、ほかの人や会社に渡しません。</p>
+  </form>
+
+  <div id="done">
+    <h2 style="margin-top:0">ご登録ありがとうございます</h2>
+    <p>始まったときのお知らせは、DXベアーズの LINE 公式アカウントからお送りします。よろしければ友だち追加をお願いします。</p>
+    <a class="btn line" href="https://lin.ee/nzlpahg">LINE で友だち追加</a>
+    <p style="margin-top:16px">まわりで1人で高速を走る方にも、教えていただけるとうれしいです。</p>
+    <a class="btn" id="shareX" href="#">X で知らせる</a>
+  </div>
+</main>
+
+<footer><div class="wrap">
+  運営：<a href="/">DXベアーズ</a>（福岡県みやま市）｜お問い合わせ：<a href="mailto:dxbears.office@gmail.com">dxbears.office@gmail.com</a>／<a href="https://lin.ee/nzlpahg">LINE</a>
+</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ★GAS の窓口（★事前登録のGASを送る.bat のあと、Claude が入れる）
+var GAS_URL = 'https://script.google.com/macros/s/AKfycbxgMETnaaz994wxAbbchgU4ljr8pKYepG0v-I7WDf3A2KSqu4WFpSdMVoFo3oDD4XaD/exec';
+var PREFS = [['北海道',43.064,141.347],['青森県',40.824,140.740],['岩手県',39.704,141.153],['宮城県',38.269,140.872],['秋田県',39.719,140.102],['山形県',38.240,140.364],['福島県',37.750,140.468],['茨城県',36.342,140.447],['栃木県',36.566,139.884],['群馬県',36.391,139.061],['埼玉県',35.857,139.649],['千葉県',35.605,140.123],['東京都',35.690,139.692],['神奈川県',35.448,139.643],['新潟県',37.902,139.023],['富山県',36.695,137.211],['石川県',36.594,136.626],['福井県',36.065,136.222],['山梨県',35.664,138.568],['長野県',36.651,138.181],['岐阜県',35.391,136.722],['静岡県',34.977,138.383],['愛知県',35.180,136.907],['三重県',34.730,136.509],['滋賀県',35.004,135.869],['京都府',35.021,135.756],['大阪府',34.686,135.520],['兵庫県',34.691,135.183],['奈良県',34.685,135.833],['和歌山県',34.226,135.168],['鳥取県',35.504,134.238],['島根県',35.472,133.051],['岡山県',34.662,133.935],['広島県',34.397,132.460],['山口県',34.186,131.471],['徳島県',34.066,134.559],['香川県',34.340,134.043],['愛媛県',33.842,132.766],['高知県',33.560,133.531],['福岡県',33.607,130.418],['佐賀県',33.249,130.299],['長崎県',32.745,129.874],['熊本県',32.790,130.742],['大分県',33.238,131.613],['宮崎県',31.911,131.424],['鹿児島県',31.560,130.558],['沖縄県',26.212,127.681]];
+var $ = function(id){return document.getElementById(id)};
+['fromPref','toPref'].forEach(function(id){var s=$(id);PREFS.forEach(function(p){var o=document.createElement('option');o.value=o.textContent=p[0];s.appendChild(o);});});
+
+var map=null, layer=null;
+try{
+  map=L.map('map',{scrollWheelZoom:false}).setView([36.2,137.5],4);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  layer=L.layerGroup().addTo(map);
+}catch(x){$('map').style.display='none';}
+
+function show(st){
+  if(!st||!st.ok)return;
+  $('nDrive').textContent=st.drive;$('nRide').textContent=st.ride;$('nBoth').textContent=st.both;
+  if(!layer)return;
+  layer.clearLayers();
+  PREFS.forEach(function(p){
+    var a=(st.from&&st.from[p[0]])||0,b=(st.to&&st.to[p[0]])||0,n=a+b;
+    if(!n)return;
+    L.circleMarker([p[1],p[2]],{radius:Math.min(6+Math.sqrt(n)*4,30),color:'#0D4C30',fillColor:'#2E6B34',fillOpacity:.55,weight:1})
+      .bindTooltip(p[0]+'：出る '+a+'人・行く '+b+'人').addTo(layer);
+  });
+}
+function load(){
+  if(!GAS_URL)return;
+  fetch(GAS_URL+'?action=stats').then(function(r){return r.json()}).then(show).catch(function(){});
+}
+load();
+
+$('f').addEventListener('submit',function(e){
+  e.preventDefault();
+  var role=(document.querySelector('input[name=role]:checked')||{}).value;
+  var msg=$('msg');
+  if(!role){msg.textContent='「乗せる・乗せてほしい・どちらも」を選んでください';return;}
+  if(!$('fromPref').value){msg.textContent='よく出る所の都道府県を選んでください';return;}
+  if(!$('toPref').value){msg.textContent='よく行く先の都道府県を選んでください';return;}
+  if(!$('adult').checked){msg.textContent='18歳以上の方だけ登録できます';return;}
+  var days=[].map.call(document.querySelectorAll('input[name=days]:checked'),function(x){return x.value});
+  var data={role:role,fromPref:$('fromPref').value,fromPlace:$('fromPlace').value,toPref:$('toPref').value,toPlace:$('toPlace').value,days:days,nick:$('nick').value,adult:true,website:$('website').value};
+  if(!GAS_URL){msg.textContent='まだ受付の準備中です。もうしばらくお待ちください';return;}
+  $('send').disabled=true;msg.textContent='送っています…';
+  fetch(GAS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(res){
+    if(!res.ok){msg.textContent=res.msg||'うまく送れませんでした';$('send').disabled=false;return;}
+    try{gtag('event','hitch_signup',{role:role});}catch(x){}
+    show(res);$('f').style.display='none';$('done').style.display='block';
+    $('done').scrollIntoView({behavior:'smooth'});
+  }).catch(function(){msg.textContent='うまく送れませんでした。時間をおいてもう一度お試しください';$('send').disabled=false;});
+});
+$('shareX').href='https://x.com/intent/post?text='+encodeURIComponent('高速の相乗りを SA・PA でつなぐサービスの事前登録をしました（無料・30秒）')+'&url='+encodeURIComponent('https://dxbears1972-maker.github.io/hitch/');
+</script>
+</body>
+</html>
