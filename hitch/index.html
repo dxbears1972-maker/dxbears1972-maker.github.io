@@ -32,19 +32,28 @@ h1{font-size:1.6rem;line-height:1.4;margin:.3em 0 .4em}
 .btn:disabled{opacity:.6;cursor:default}
 header .btn{margin-top:18px}
 h2{font-size:1.25rem;color:var(--green);margin:36px 0 10px}
-.points{display:grid;gap:12px}
-.point{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff}
-.point b{color:var(--green)}
+.points{display:grid;gap:14px}
+/* 12/22 只隈さん「四角の枠は浮き彫りにするとか、色付けし、色分けするとか」 */
+.point{--c:#2E6B34;--b:#E8F4E9;border-left:6px solid var(--c);border-radius:12px;padding:14px 16px;background:var(--b);box-shadow:0 2px 4px rgba(0,0,0,.08),0 8px 18px rgba(0,0,0,.07)}
+.point b{color:var(--c)}
+.p-money{--c:#2E6B34;--b:#E8F4E9}.p-place{--c:#1f6fb2;--b:#E7F0FA}.p-bus{--c:#c86a1e;--b:#FBEFE3}.p-safe{--c:#6b4fa3;--b:#F0ECF8}.p-free{--c:#9a7208;--b:#FBF5E0}
 .count{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}
-.count div{background:var(--soft);border-radius:12px;padding:12px 4px}
-.count strong{display:block;font-size:1.7rem;color:var(--green)}
+.count div{--c:#2E6B34;background:#fff;border-top:5px solid var(--c);border-radius:12px;padding:12px 4px;box-shadow:0 2px 4px rgba(0,0,0,.08),0 8px 18px rgba(0,0,0,.07)}
+.count strong{display:block;font-size:1.7rem;color:var(--c)}
+.count .c-ride{--c:#c86a1e}.count .c-both{--c:#1f6fb2}
+#talkLine{margin:10px 0 0;color:var(--muted);font-size:.95rem}
 #map{height:340px;border-radius:12px;border:1px solid var(--line);margin-top:12px}
-form{border:2px solid var(--green);border-radius:14px;padding:18px;margin-top:8px}
+form{border:2px solid var(--green);border-radius:14px;padding:18px;margin-top:8px;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.08),0 10px 24px rgba(13,76,48,.12)}
+fieldset.sec{background:#f6f8f7;border-radius:10px;padding:12px 12px 14px}
+fieldset.sec legend{float:left;width:100%;padding:0}
+fieldset.sec .choices{clear:both}
 fieldset{border:0;padding:0;margin:0 0 18px}
 legend{font-weight:700;margin-bottom:6px}
 .opt{color:var(--muted);font-weight:400;font-size:.9rem}
 .choices{display:flex;flex-wrap:wrap;gap:8px}
-.choices label{border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer}
+.choices label{--c:#2E6B34;border:1px solid #c9d2cc;background:#fff;border-radius:999px;padding:7px 14px;cursor:pointer;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+.choices label:has(input:checked){border-color:var(--c);background:var(--c);color:#fff}
+.choices label.r-ride{--c:#c86a1e}.choices label.r-both{--c:#1f6fb2}
 .choices input{margin-right:4px}
 select,input[type=text]{width:100%;font-size:1rem;padding:10px;border:1px solid #b8c2bc;border-radius:8px;margin-top:6px}
 .hp{position:absolute;left:-9999px}
@@ -67,19 +76,20 @@ footer a{color:var(--g2)}
 <main class="wrap">
   <h2>どんなもの？</h2>
   <div class="points">
-    <div class="point"><b>お金は割り勘だけ。</b>ガソリン代・高速代・駐車場代を、乗った人で割ります。謝礼は受け取れません（受け取ると白タクになるため）。割り勘はアプリが自動で出します。</div>
-    <div class="point"><b>待ち合わせは、乗り降りしてよい所だけ。</b>SA・PA、ハイウェイオアシス、一般道の側にある高速バス停の駐車場。高速道路の本線上のバス停では、一般の車の乗り降りは法律で禁止なので、選べないようにします。</div>
-    <div class="point"><b>合わなくても大丈夫。</b>SA やバス停からは高速バスで先へ行けます。</div>
-    <div class="point"><b>安心のしくみ。</b>車の番号の登録、いまどこを走っているかの表示、乗ったあと・乗せたあとにお互い☆で評価。</div>
-    <div class="point"><b>当面は無料。</b>いまは登録してくださる方を集めている段階です。始まったらお知らせします。</div>
+    <div class="point p-money"><b>お金は割り勘だけ。</b>ガソリン代・高速代・駐車場代を、乗った人で割ります。謝礼は受け取れません（受け取ると白タクになるため）。割り勘はアプリが自動で出します。</div>
+    <div class="point p-place"><b>待ち合わせは、乗り降りしてよい所だけ。</b>SA・PA、ハイウェイオアシス、一般道の側にある高速バス停の駐車場。高速道路の本線上のバス停では、一般の車の乗り降りは法律で禁止なので、選べないようにします。</div>
+    <div class="point p-bus"><b>合わなくても大丈夫。</b>SA やバス停からは高速バスで先へ行けます。</div>
+    <div class="point p-safe"><b>安心のしくみ。</b>車の番号の登録、いまどこを走っているかの表示、乗ったあと・乗せたあとにお互い☆で評価。</div>
+    <div class="point p-free"><b>当面は無料。</b>いまは登録してくださる方を集めている段階です。始まったらお知らせします。</div>
   </div>
 
   <h2>いま登録してくださった方</h2>
   <div class="count">
     <div><strong id="nDrive">—</strong>乗せる</div>
-    <div><strong id="nRide">—</strong>乗る</div>
-    <div><strong id="nBoth">—</strong>どちらも</div>
+    <div class="c-ride"><strong id="nRide">—</strong>乗る</div>
+    <div class="c-both"><strong id="nBoth">—</strong>どちらも</div>
   </div>
+  <p id="talkLine"></p>
   <div id="map" aria-label="登録した方の都道府県の地図"></div>
   <p class="note">地図の丸は都道府県ごとの人数です（家の場所は出しません）。</p>
 
@@ -89,8 +99,8 @@ footer a{color:var(--g2)}
       <legend>どちらですか？</legend>
       <div class="choices">
         <label><input type="radio" name="role" value="drive">乗せる（1人で走ることが多い）</label>
-        <label><input type="radio" name="role" value="ride">乗せてほしい</label>
-        <label><input type="radio" name="role" value="both">どちらも</label>
+        <label class="r-ride"><input type="radio" name="role" value="ride">乗せてほしい</label>
+        <label class="r-both"><input type="radio" name="role" value="both">どちらも</label>
       </div>
     </fieldset>
     <fieldset>
@@ -111,6 +121,23 @@ footer a{color:var(--g2)}
         <label><input type="checkbox" name="days" value="日曜・祝日">日曜・祝日</label>
         <label><input type="checkbox" name="days" value="決まっていない">決まっていない</label>
       </div>
+    </fieldset>
+    <fieldset class="sec">
+      <legend>車の中では？ <span class="opt">（なくてよい）</span></legend>
+      <div class="choices">
+        <label><input type="radio" name="talk" value="talk">話して楽しみたい</label>
+        <label><input type="radio" name="talk" value="quiet">静かに過ごしたい</label>
+        <label><input type="radio" name="talk" value="any">どちらでもいい</label>
+      </div>
+    </fieldset>
+    <fieldset class="sec">
+      <legend>この相乗りで、ほかに望むこと <span class="opt">（いくつでも・なくてよい）</span></legend>
+      <div class="choices">
+        <label><input type="checkbox" name="wants" value="また一緒に行ける仲間がほしい">また一緒に行ける仲間がほしい</label>
+        <label><input type="checkbox" name="wants" value="同じ趣味の人だとうれしい">同じ趣味の人だとうれしい</label>
+        <label><input type="checkbox" name="wants" value="移動費が浮けば十分">移動費が浮けば十分</label>
+      </div>
+      <p class="note" style="margin:8px 0 0">始まったら、この答えが近い人どうしを先におすすめします。</p>
     </fieldset>
     <fieldset>
       <legend>ニックネーム <span class="opt">（なくてよい）</span></legend>
@@ -156,6 +183,8 @@ try{
 function show(st){
   if(!st||!st.ok)return;
   $('nDrive').textContent=st.drive;$('nRide').textContent=st.ride;$('nBoth').textContent=st.both;
+  var t=st.talk||{},a=t['話して楽しみたい']||0,b=t['静かに過ごしたい']||0,c=t['どちらでもいい']||0;
+  $('talkLine').textContent=(a+b+c)?'車の中では：話して楽しみたい '+a+'人・静かに過ごしたい '+b+'人・どちらでもいい '+c+'人':'';
   if(!layer)return;
   layer.clearLayers();
   PREFS.forEach(function(p){
@@ -180,7 +209,9 @@ $('f').addEventListener('submit',function(e){
   if(!$('toPref').value){msg.textContent='よく行く先の都道府県を選んでください';return;}
   if(!$('adult').checked){msg.textContent='18歳以上の方だけ登録できます';return;}
   var days=[].map.call(document.querySelectorAll('input[name=days]:checked'),function(x){return x.value});
-  var data={role:role,fromPref:$('fromPref').value,fromPlace:$('fromPlace').value,toPref:$('toPref').value,toPlace:$('toPlace').value,days:days,nick:$('nick').value,adult:true,website:$('website').value};
+  var talk=(document.querySelector('input[name=talk]:checked')||{}).value||'';
+  var wants=[].map.call(document.querySelectorAll('input[name=wants]:checked'),function(x){return x.value});
+  var data={talk:talk,wants:wants,role:role,fromPref:$('fromPref').value,fromPlace:$('fromPlace').value,toPref:$('toPref').value,toPlace:$('toPlace').value,days:days,nick:$('nick').value,adult:true,website:$('website').value};
   if(!GAS_URL){msg.textContent='まだ受付の準備中です。もうしばらくお待ちください';return;}
   $('send').disabled=true;msg.textContent='送っています…';
   fetch(GAS_URL,{method:'POST',body:JSON.stringify(data)}).then(function(r){return r.json()}).then(function(res){
