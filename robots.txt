@@ -8,3 +8,4 @@ Allow: /club-calendar/mochiyori/
 Disallow: /ohc-carpool/
 
 Sitemap: https://dxbears1972-maker.github.io/sitemap.xml
+Sitemap: https://dxbears1972-maker.github.io/sitemap.txt
