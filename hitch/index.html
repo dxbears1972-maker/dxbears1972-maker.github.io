@@ -88,6 +88,12 @@ footer a{color:var(--g2)}
     <div class="point p-free"><b>当面は無料。</b>いまは登録してくださる方を集めている段階です。始まったらお知らせします。</div>
   </div>
 
+  <!-- 12/22 只隈さん「誰も並んでいない店と並んでいる店どちらがおいしそうに見えるか」＝30人までは人数と地図を出さない（下の SHOW_FROM） -->
+  <div id="few">
+    <h2>最初の30人を募集中です</h2>
+    <div class="point p-money"><b>まだ始まったばかりです。</b>とくに、1人でよく高速を走る方をお待ちしています。30人を超えたら、登録の人数と、どの県の方が多いかの地図をここに出します。</div>
+  </div>
+  <div id="many" style="display:none">
   <h2>いま登録してくださった方</h2>
   <div class="count">
     <div><strong id="nDrive">—</strong>乗せる</div>
@@ -97,6 +103,7 @@ footer a{color:var(--g2)}
   <p id="talkLine"></p>
   <div id="map" aria-label="登録した方の都道府県の地図"></div>
   <p class="note">地図の丸は都道府県ごとの人数です（家の場所は出しません）。</p>
+  </div>
 
   <h2 id="touroku">事前登録（30秒）</h2>
   <form id="f" novalidate>
@@ -155,7 +162,7 @@ footer a{color:var(--g2)}
     </fieldset>
     <button class="btn" id="send" type="submit">登録する</button>
     <div id="msg" role="status"></div>
-    <p class="note">本名・電話番号・住所・メールアドレス・車の番号はお聞きしません。登録の中身は、このサービスを作る準備と、上の人数・地図を出すことだけに使い、ほかの人や会社に渡しません。<br>相乗りは、乗せる方・乗る方それぞれの責任でお願いします。DXベアーズはおつなぎする役で、運転や送迎はしません。</p>
+    <p class="note">本名・電話番号・住所・メールアドレス・車の番号はお聞きしません。登録の中身は、このサービスを作る準備と、登録の人数・地図を出すことだけに使い、ほかの人や会社に渡しません。<br>相乗りは、乗せる方・乗る方それぞれの責任でお願いします。DXベアーズはおつなぎする役で、運転や送迎はしません。</p>
   </form>
 
   <div id="done">
@@ -179,15 +186,22 @@ var PREFS = [['北海道',43.064,141.347],['青森県',40.824,140.740],['岩手�
 var $ = function(id){return document.getElementById(id)};
 ['fromPref','toPref'].forEach(function(id){var s=$(id);PREFS.forEach(function(p){var o=document.createElement('option');o.value=o.textContent=p[0];s.appendChild(o);});});
 
+// ★登録の合計がこの数になるまで、人数と地図を隠す（読み込めなかったときも隠れたまま）
+var SHOW_FROM = 30;
 var map=null, layer=null;
-try{
+function makeMap(){
+ if(map)return;
+ try{
   map=L.map('map',{scrollWheelZoom:false}).setView([36.2,137.5],4);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
   layer=L.layerGroup().addTo(map);
-}catch(x){$('map').style.display='none';}
+ }catch(x){$('map').style.display='none';}
+}
 
 function show(st){
   if(!st||!st.ok)return;
+  if((Number(st.drive)||0)+(Number(st.ride)||0)+(Number(st.both)||0)<SHOW_FROM)return;
+  $('few').style.display='none';$('many').style.display='block';makeMap();
   $('nDrive').textContent=st.drive;$('nRide').textContent=st.ride;$('nBoth').textContent=st.both;
   var t=st.talk||{},a=t['話して楽しみたい']||0,b=t['静かに過ごしたい']||0,c=t['どちらでもいい']||0;
   $('talkLine').textContent=(a+b+c)?'車の中では：話して楽しみたい '+a+'人・静かに過ごしたい '+b+'人・どちらでもいい '+c+'人':'';
