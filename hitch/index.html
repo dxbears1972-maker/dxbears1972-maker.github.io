@@ -111,6 +111,9 @@ details.more{background:#f6f8f7;margin:0 0 18px}details.more fieldset{margin:0 0
 .ph-g{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}.ph-g span{background:var(--soft);color:var(--green);border-radius:999px;padding:2px 9px;font-size:.78rem}
 .ph-k{margin-top:auto;background:var(--orange);color:#fff;font-weight:700;text-align:center;border-radius:10px;padding:10px}
 .ph-k.g{background:var(--g2)}.ph-n{text-align:center;color:var(--muted);font-size:.8rem}
+/* 12/26 道ごとのページへの入口 */
+.michi{list-style:none;margin:0;padding:0;display:grid;gap:10px}@media(min-width:560px){.michi{grid-template-columns:repeat(3,1fr)}}
+.michi a{display:block;border:2px solid var(--g2);border-radius:12px;padding:11px 14px;font-weight:700;text-decoration:none;background:#fff}.michi small{display:block;font-weight:400;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -161,6 +164,13 @@ details.more{background:#f6f8f7;margin:0 0 18px}details.more fieldset{margin:0 0
   </div>
   <p class="note" style="margin:0 0 14px">金額は、福岡県庁から広島県庁までの片道の概算です（運転する人も入れて3人・平日）。画面は、作るあいだに変わることがあります。</p>
   <a class="btn" id="mihonGo" href="#keisan">自分の道で見てみる</a>
+
+  <h2 id="michi">道ごとに、高速バスと比べる</h2>
+  <ul class="michi">
+    <li><a href="/hitch/fukuoka-hiroshima/">福岡 → 広島<small>3人で1人 3,130円</small></a></li>
+    <li><a href="/hitch/fukuoka-kumamoto/">福岡 → 熊本<small>3人で1人 1,460円</small></a></li>
+    <li><a href="/hitch/fukuoka-kagoshima/">福岡 → 鹿児島<small>3人で1人 3,210円</small></a></li>
+  </ul>
 
   <h2>どんなもの？</h2>
   <div class="points">
@@ -370,6 +380,8 @@ $('calcBtn').addEventListener('click',function(){
 $('mihonGo').addEventListener('click',function(){try{gtag('event','hitch_mihon')}catch(x){}});
 $('goReg').addEventListener('click',function(){try{gtag('event','hitch_go')}catch(x){}});
 $('wkLink').addEventListener('click',function(){try{gtag('event','hitch_warikan')}catch(x){}});
+// 12/26 道ごとのページから来たら、その道を選んでおく（?f=福岡県&t=広島県）
+try{var qs=new URLSearchParams(location.search);[['f','fromPref'],['t','toPref']].forEach(function(x){var v=qs.get(x[0]);if(v&&PREFS.some(function(p){return p[0]===v}))$(x[1]).value=v;});}catch(x){}
 road();
 
 $('f').addEventListener('submit',function(e){
